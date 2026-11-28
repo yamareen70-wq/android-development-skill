@@ -16,6 +16,9 @@ FORMAT = re.compile(r'%(?:(\d+)\$)?[-#+ 0,(<]*\d*(?:\.\d+)?([tT][a-zA-Z]|[a-zA-Z
 REF = re.compile(r'(?<![\w.])R\.(string|plurals|array)\.(\w+)')
 XML_REF = re.compile(r'^@(string|plurals|array)/([\w]+)$')
 ANDROID = "{http://schemas.android.com/apk/res/android}"
+# Explicit opt-out for labels that the product requires to remain in English and LTR
+# (for example calculator keypad keys). It must be an intentional, reviewed decision.
+SHARED_NOTATION = re.compile(r'<!--\s*shared-notation\s*-->\s*<string\s+name="([^"]+)"')
 # Shared mathematical/technical notation is allowed to be identical in both locales.
 # This is a notation allowlist, not a suppression of ordinary translatable UI words.
 MATH_NOTATION = frozenset("""
@@ -67,7 +70,7 @@ def technical_valid(category, line, literal):
     return False
 
 def inspect(root):
-    errors, groups, source_refs, xml_refs = [], {}, [], []
+    errors, groups, source_refs, xml_refs, notation = [], {}, [], [], {}
     technical_names, enum_names, ui_sources = set(), set(), []
     def add(p, line, msg):
         errors.append(f"{p.relative_to(root)}:{line}: {msg}")
@@ -106,6 +109,7 @@ def inspect(root):
             for m in REF.finditer(code):
                 source_refs.append((p, code.count("\n",0,m.start())+1, ("string-array" if m[1]=="array" else m[1],m[2])))
         elif p.suffix == ".xml" and ("res" in rel.parts or p.name == "AndroidManifest.xml"):
+            notation[p] = set(SHARED_NOTATION.findall(p.read_text(encoding="utf-8")))
             try:
                 doc = ET.parse(p).getroot()
             except ET.ParseError as exc:
@@ -195,7 +199,8 @@ def inspect(root):
                 for item in set(ev)&set(av):
                     if signature(ev[item])!=signature(av[item]):
                         add(ap,1,f"Format placeholder mismatch: {key[1]}")
-                    elif ev[item]==av[item] and untranslated_candidate(ev[item]):
+                    elif (ev[item]==av[item] and untranslated_candidate(ev[item])
+                          and key[1] not in notation.get(ep,set()) and key[1] not in notation.get(ap,set())):
                         add(ap,1,f"Untranslated value identical in both locales: {key[1]}")
     for p,line,key in source_refs+xml_refs:
         # Find the owning module or standalone template resource directory.
@@ -252,6 +257,12 @@ def self_test():
         en_file.write_text('<resources><string name="home">sin</string></resources>',encoding="utf-8")
         ar.write_text('<resources><string name="home">sin</string></resources>',encoding="utf-8")
         assert not inspect(root)  # shared mathematical notation
+        en_file.write_text('<resources><!-- shared-notation --><string name="home">Indef. integral</string></resources>',encoding="utf-8")
+        ar.write_text('<resources><!-- shared-notation --><string name="home">Indef. integral</string></resources>',encoding="utf-8")
+        assert not inspect(root)  # explicitly English keypad label
+        en_file.write_text('<resources><string name="home">Indef. integral</string></resources>',encoding="utf-8")
+        ar.write_text('<resources><string name="home">Indef. integral</string></resources>',encoding="utf-8")
+        assert inspect(root)  # opt-out removed, so the label must be translated
     print("Translation guard self-tests passed.")
 
 if __name__ == "__main__":
