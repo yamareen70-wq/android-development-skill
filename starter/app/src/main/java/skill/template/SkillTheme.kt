@@ -11,10 +11,12 @@ fun SkillTheme(settings: ThemeSettings, content: @Composable () -> Unit) {
     val safe = settings.normalized()
     val systemDark = isSystemInDarkTheme()
     val palette = safe.palette(systemDark)
-    val scheme = remember(palette, safe.lightPalette) { palette.colorScheme(safe.lightPalette.accent) }
+    val resolved = paletteColors(palette)
+    val support = paletteSupport()
+    val scheme = remember(resolved, support) { resolved.colorScheme(support) }
     val shapes = remember(safe.corners) { appShapes(safe) }
     val typography = remember(safe.font, safe.fontPercent) { appTypography(safe) }
-    val semantic = remember(scheme) { semanticColors(scheme) }
+    val semantic = remember(scheme, support) { semanticColors(scheme, support) }
     CompositionLocalProvider(LocalThemeSettings provides safe, LocalSemanticColors provides semantic) {
         MaterialExpressiveTheme(
             colorScheme = scheme,

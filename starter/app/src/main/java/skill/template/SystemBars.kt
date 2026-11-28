@@ -9,10 +9,11 @@ import androidx.core.view.WindowCompat
 
 @Composable fun ComponentActivity.ApplyThemeSystemBars(navigationSurface: Color = MaterialTheme.colorScheme.surface) {
     val statusSurface = MaterialTheme.colorScheme.surface
+    val support = paletteSupport()
     SideEffect {
         WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = prefersDarkSystemIcons(statusSurface)
-            isAppearanceLightNavigationBars = prefersDarkSystemIcons(navigationSurface)
+            isAppearanceLightStatusBars = prefersDarkSystemIcons(statusSurface, support)
+            isAppearanceLightNavigationBars = prefersDarkSystemIcons(navigationSurface, support)
         }
     }
 }

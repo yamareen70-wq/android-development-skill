@@ -8,11 +8,11 @@ import androidx.compose.ui.graphics.lerp
 data class SemanticColor(val foreground: Color, val container: Color, val onContainer: Color)
 data class SemanticColors(val success: SemanticColor, val warning: SemanticColor, val info: SemanticColor)
 
-fun semanticColors(scheme: ColorScheme): SemanticColors {
+fun semanticColors(scheme: ColorScheme, support: PaletteSupport): SemanticColors {
     fun role(seed: Color): SemanticColor {
         val container = lerp(scheme.surface, seed, .14f)
-        return SemanticColor(readable(seed, scheme.surface), container, readable(seed, container))
+        return SemanticColor(readable(support, seed, scheme.surface), container, readable(support, seed, container))
     }
-    return SemanticColors(role(SemanticSeeds.success), role(SemanticSeeds.warning), role(SemanticSeeds.info))
+    return SemanticColors(role(support.success), role(support.warning), role(support.info))
 }
 val LocalSemanticColors = staticCompositionLocalOf<SemanticColors> { error("Use SkillTheme") }

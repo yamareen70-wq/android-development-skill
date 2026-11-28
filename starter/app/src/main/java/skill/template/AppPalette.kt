@@ -1,80 +1,111 @@
 package skill.template
 
 import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.colorResource
 
-// Source values preserved; see references/color-system.md.
+// Only resource IDs are stored here; all source values live in res/values/colors.xml.
 enum class AppPalette(
     val dark: Boolean,
-    val background: Color,
-    val panel: Color,
-    val accent: Color,
-    val text: Color,
-    val mutedText: Color
+    val backgroundId: Int, val panelId: Int, val accentId: Int,
+    val textId: Int, val mutedTextId: Int
 ) {
-    SKY(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF639EFF), Color(0xFF444444), Color(0xFF444444)),
-    SLATE_ROSE(true, Color(0xFF343944), Color(0xFF3A404A), Color(0xFFFFBCBC), Color(0xFFE5E5E5), Color(0xFFE5E5E5)),
-    BERRY_NIGHT(true, Color(0xFF212735), Color(0xFF293042), Color(0xFFE52C5F), Color(0xFFF7F4F4), Color(0xFFC9CACB)),
-    NEON_VIOLET(false, Color(0xFF9600FF), Color(0xFF9600FF), Color(0xFF00FF00), Color(0xFF00FF00), Color(0xFF00FF00)),
-    PURE_BLACK(true, Color(0xFF000000), Color(0xFF0D0D0D), Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF)),
-    OCEAN_BLUE(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF448AFF), Color(0xDE000000), Color(0xDE000000)),
-    LEAF(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF8BC34A), Color(0xFF444444), Color(0xFF444444)),
-    CHARCOAL_BLUE(true, Color(0xFF131313), Color(0xFF1A1A1A), Color(0xFF71AAEB), Color(0xFFFFFFFF), Color(0xFFE0E0E0)),
-    AMBER_NAVY(true, Color(0xFF000D26), Color(0xFF000F2E), Color(0xFFE9B115), Color(0xFFE6E6E6), Color(0xFFD9D9D9)),
-    BERRY_DAY(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFE52C5F), Color(0xFF444444), Color(0xFF444444)),
-    JADE_NIGHT(true, Color(0xFF141F33), Color(0xFF18243B), Color(0xFF86E2B3), Color(0xFFCAD7E0), Color(0xFFC3D0D9)),
-    FOREST_NIGHT(true, Color(0xFF1C1D21), Color(0xFF1F2024), Color(0xFF8BC34A), Color(0xFFEDEDED), Color(0xFFE6E6E6));
+    SKY(false, R.color.palette_sky_background, R.color.palette_sky_panel, R.color.palette_sky_accent, R.color.palette_sky_text, R.color.palette_sky_muted_text),
+    SLATE_ROSE(true, R.color.palette_slate_rose_background, R.color.palette_slate_rose_panel, R.color.palette_slate_rose_accent, R.color.palette_slate_rose_text, R.color.palette_slate_rose_muted_text),
+    BERRY_NIGHT(true, R.color.palette_berry_night_background, R.color.palette_berry_night_panel, R.color.palette_berry_night_accent, R.color.palette_berry_night_text, R.color.palette_berry_night_muted_text),
+    NEON_VIOLET(false, R.color.palette_neon_violet_background, R.color.palette_neon_violet_panel, R.color.palette_neon_violet_accent, R.color.palette_neon_violet_text, R.color.palette_neon_violet_muted_text),
+    PURE_BLACK(true, R.color.palette_pure_black_background, R.color.palette_pure_black_panel, R.color.palette_pure_black_accent, R.color.palette_pure_black_text, R.color.palette_pure_black_muted_text),
+    OCEAN_BLUE(false, R.color.palette_ocean_blue_background, R.color.palette_ocean_blue_panel, R.color.palette_ocean_blue_accent, R.color.palette_ocean_blue_text, R.color.palette_ocean_blue_muted_text),
+    LEAF(false, R.color.palette_leaf_background, R.color.palette_leaf_panel, R.color.palette_leaf_accent, R.color.palette_leaf_text, R.color.palette_leaf_muted_text),
+    CHARCOAL_BLUE(true, R.color.palette_charcoal_blue_background, R.color.palette_charcoal_blue_panel, R.color.palette_charcoal_blue_accent, R.color.palette_charcoal_blue_text, R.color.palette_charcoal_blue_muted_text),
+    AMBER_NAVY(true, R.color.palette_amber_navy_background, R.color.palette_amber_navy_panel, R.color.palette_amber_navy_accent, R.color.palette_amber_navy_text, R.color.palette_amber_navy_muted_text),
+    BERRY_DAY(false, R.color.palette_berry_day_background, R.color.palette_berry_day_panel, R.color.palette_berry_day_accent, R.color.palette_berry_day_text, R.color.palette_berry_day_muted_text),
+    JADE_NIGHT(true, R.color.palette_jade_night_background, R.color.palette_jade_night_panel, R.color.palette_jade_night_accent, R.color.palette_jade_night_text, R.color.palette_jade_night_muted_text),
+    FOREST_NIGHT(true, R.color.palette_forest_night_background, R.color.palette_forest_night_panel, R.color.palette_forest_night_accent, R.color.palette_forest_night_text, R.color.palette_forest_night_muted_text);
 
-    fun colorScheme(fixedAccent: Color = SKY.accent): ColorScheme {
+    fun resolve(read: (Int) -> Color) = PaletteColors(dark, read(backgroundId), read(panelId), read(accentId), read(textId), read(mutedTextId))
+}
+
+data class PaletteSupport(
+    val inkDark: Color, val inkLight: Color,
+    val tertiaryDark: Color, val tertiaryLight: Color, val secondarySeed: Color, val tertiarySeed: Color,
+    val errorDark: Color, val errorLight: Color, val success: Color, val warning: Color, val info: Color
+) {
+    companion object {
+        fun resolve(read: (Int) -> Color) = PaletteSupport(
+            read(R.color.palette_ink_dark), read(R.color.palette_ink_light),
+            read(R.color.palette_tertiary_dark), read(R.color.palette_tertiary_light),
+            read(R.color.palette_secondary_seed), read(R.color.palette_tertiary_seed),
+            read(R.color.palette_error_dark), read(R.color.palette_error_light),
+            read(R.color.palette_success), read(R.color.palette_warning), read(R.color.palette_info)
+        )
+    }
+}
+
+@Composable fun paletteColors(palette: AppPalette) = PaletteColors(
+    palette.dark, colorResource(palette.backgroundId), colorResource(palette.panelId),
+    colorResource(palette.accentId), colorResource(palette.textId), colorResource(palette.mutedTextId)
+)
+@Composable fun paletteSupport() = PaletteSupport(
+    colorResource(R.color.palette_ink_dark), colorResource(R.color.palette_ink_light),
+    colorResource(R.color.palette_tertiary_dark), colorResource(R.color.palette_tertiary_light),
+    colorResource(R.color.palette_secondary_seed), colorResource(R.color.palette_tertiary_seed),
+    colorResource(R.color.palette_error_dark), colorResource(R.color.palette_error_light),
+    colorResource(R.color.palette_success), colorResource(R.color.palette_warning), colorResource(R.color.palette_info)
+)
+
+data class PaletteColors(val dark: Boolean, val background: Color, val panel: Color, val accent: Color, val text: Color, val mutedText: Color) {
+    fun colorScheme(support: PaletteSupport): ColorScheme {
         val bg = background
-        val ink = readable(text.compositeOver(bg), bg)
-        val muted = readable(mutedText.compositeOver(bg), bg)
-        val action = readable(accent, bg)
-        val onAccent = bestInk(accent)
+        val ink = readable(support, text.compositeOver(bg), bg)
+        val muted = readable(support, mutedText.compositeOver(bg), bg)
+        val action = readable(support, accent, bg)
+        val onAccent = bestInk(support, accent)
         val container = lerp(bg, accent, 0.14f)
         val elevated = lerp(panel, ink, 0.06f)
         val highest = lerp(panel, ink, 0.11f)
-        val fixed = fixedAccent
-        val secondary = readable(lerp(accent, muted, 0.60f), bg)
-        val tertiary = readable(lerp(accent, if (dark) Color(0xFFFFD7A8) else Color(0xFF68517E), 0.55f), bg)
+        val fixed = accent
+        val secondary = readable(support, lerp(accent, muted, 0.60f), bg)
+        val tertiary = readable(support, lerp(accent, if (dark) support.tertiaryDark else support.tertiaryLight, 0.55f), bg)
         val tertiaryBox = lerp(bg, tertiary, 0.14f)
-        val fixedSecondary = lerp(fixed, Color(0xFF666666), 0.4f)
-        val fixedTertiary = lerp(fixed, Color(0xFFE5AD84), 0.5f)
-        val error = readable(if (dark) Color(0xFFFFB4AB) else Color(0xFFBA1A1A), bg)
+        val fixedSecondary = lerp(fixed, support.secondarySeed, 0.4f)
+        val fixedTertiary = lerp(fixed, support.tertiarySeed, 0.5f)
+        val error = readable(support, if (dark) support.errorDark else support.errorLight, bg)
         val errorBox = lerp(bg, error, 0.18f)
         // The full M3 1.4 color scheme is populated so default purple never leaks in.
         // Exact source accent remains in primaryContainer; primary is contrast-corrected.
         return lightColorScheme(
-            primary = action, onPrimary = bestInk(action),
+            primary = action, onPrimary = bestInk(support, action),
             primaryContainer = accent, onPrimaryContainer = onAccent,
-            inversePrimary = readable(accent, ink),
-            secondary = secondary, onSecondary = bestInk(secondary),
-            secondaryContainer = container, onSecondaryContainer = readable(ink, container),
-            tertiary = tertiary, onTertiary = bestInk(tertiary),
-            tertiaryContainer = tertiaryBox, onTertiaryContainer = readable(ink, tertiaryBox),
+            inversePrimary = readable(support, accent, ink),
+            secondary = secondary, onSecondary = bestInk(support, secondary),
+            secondaryContainer = container, onSecondaryContainer = readable(support, ink, container),
+            tertiary = tertiary, onTertiary = bestInk(support, tertiary),
+            tertiaryContainer = tertiaryBox, onTertiaryContainer = readable(support, ink, tertiaryBox),
             background = bg, onBackground = ink,
             surface = bg, onSurface = ink,
-            surfaceVariant = elevated, onSurfaceVariant = readable(muted, elevated),
+            surfaceVariant = elevated, onSurfaceVariant = readable(support, muted, elevated),
             surfaceTint = accent,
-            inverseSurface = ink, inverseOnSurface = readable(bg, ink),
-            error = error, onError = bestInk(error),
-            errorContainer = errorBox, onErrorContainer = readable(error, errorBox),
-            outline = readable(muted, bg, 3f), outlineVariant = lerp(bg, ink, 0.25f),
-            scrim = Color.Black,
+            inverseSurface = ink, inverseOnSurface = readable(support, bg, ink),
+            error = error, onError = bestInk(support, error),
+            errorContainer = errorBox, onErrorContainer = readable(support, error, errorBox),
+            outline = readable(support, muted, bg, 3f), outlineVariant = lerp(bg, ink, 0.25f),
+            scrim = support.inkDark,
             surfaceBright = if (dark) highest else bg,
             surfaceDim = if (dark) bg else highest,
             surfaceContainerLowest = bg, surfaceContainerLow = lerp(panel, ink, 0.025f),
             surfaceContainer = lerp(panel, ink, 0.04f), surfaceContainerHigh = elevated,
             surfaceContainerHighest = highest,
             primaryFixed = fixed, primaryFixedDim = fixed,
-            onPrimaryFixed = bestInk(fixed), onPrimaryFixedVariant = bestInk(fixed),
+            onPrimaryFixed = bestInk(support, fixed), onPrimaryFixedVariant = bestInk(support, fixed),
             secondaryFixed = fixedSecondary, secondaryFixedDim = fixedSecondary,
-            onSecondaryFixed = bestInk(fixedSecondary), onSecondaryFixedVariant = bestInk(fixedSecondary),
+            onSecondaryFixed = bestInk(support, fixedSecondary), onSecondaryFixedVariant = bestInk(support, fixedSecondary),
             tertiaryFixed = fixedTertiary, tertiaryFixedDim = fixedTertiary,
-            onTertiaryFixed = bestInk(fixedTertiary), onTertiaryFixedVariant = bestInk(fixedTertiary)
+            onTertiaryFixed = bestInk(support, fixedTertiary), onTertiaryFixedVariant = bestInk(support, fixedTertiary)
         )
     }
 }
@@ -85,14 +116,14 @@ internal fun contrast(a: Color, b: Color): Float {
     return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
 }
 
-internal fun bestInk(background: Color): Color =
-    if (contrast(Color.Black, background) >= contrast(Color.White, background))
-        Color.Black else Color.White
+internal fun bestInk(support: PaletteSupport, background: Color): Color =
+    if (contrast(support.inkDark, background) >= contrast(support.inkLight, background))
+        support.inkDark else support.inkLight
 
-internal fun readable(foreground: Color, background: Color, minimum: Float = 4.5f): Color {
+internal fun readable(support: PaletteSupport, foreground: Color, background: Color, minimum: Float = 4.5f): Color {
     val fg = foreground.compositeOver(background)
     if (contrast(fg, background) >= minimum) return fg
-    val target = bestInk(background)
+    val target = bestInk(support, background)
     // Preserve hue as much as possible while reaching the target contrast.
     for (step in 1..100) {
         val candidate = lerp(fg, target, step / 100f)
@@ -101,11 +132,4 @@ internal fun readable(foreground: Color, background: Color, minimum: Float = 4.5
     return target
 }
 
-
-// Central semantic seeds, never consumed directly by app-owned controls.
-internal object SemanticSeeds {
-    val success = Color(0xFF25834D)
-    val warning = Color(0xFFC37B12)
-    val info = Color(0xFF397CBF)
-}
-internal fun prefersDarkSystemIcons(surface: Color): Boolean = bestInk(surface) == Color.Black
+internal fun prefersDarkSystemIcons(surface: Color, support: PaletteSupport): Boolean = bestInk(support, surface) == support.inkDark

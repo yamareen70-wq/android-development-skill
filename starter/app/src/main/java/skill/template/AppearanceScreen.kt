@@ -72,9 +72,11 @@ fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeS
         Column(Modifier.selectableGroup()) {
             AppPalette.entries.filter { it.dark == dark }.forEach { palette ->
                 val name = paletteLabel(palette)
+                val colors = paletteColors(palette)
+                val support = paletteSupport()
                 ListItem(headlineContent = { Text(name) }, leadingContent = {
-                    Surface(shape = MaterialTheme.shapes.medium, color = palette.background, contentColor = bestInk(palette.background)) {
-                        Surface(Modifier.padding(8.dp).size(22.dp), shape = MaterialTheme.shapes.small, color = palette.accent) {}
+                    Surface(shape = MaterialTheme.shapes.medium, color = colors.background, contentColor = bestInk(support, colors.background)) {
+                        Surface(Modifier.padding(8.dp).size(22.dp), shape = MaterialTheme.shapes.small, color = colors.accent) {}
                     }
                 }, modifier = Modifier.selectable(palette == selected, onClick = { onSelect(palette) }, role = Role.RadioButton),
                     trailingContent = { RadioButton(palette == selected, onClick = null) })
