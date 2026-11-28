@@ -14,6 +14,8 @@ This is a domain-independent skill, not a calculator generator.
 7. Build, lint and test; report observed outcomes and limitations. Preserve existing data, application ID and signing config.
 ## Default color system
 Use the custom Sky/Slate Rose color system in all new apps, with Material 3 / Expressive components unchanged. Default to automatic system theme; provide persistent System, Light and Dark settings. Read references/color-system.md, use templates/design-system/SkillTheme.kt or the Expressive variant. No dynamic wallpaper color by default; only change palettes or override this system on explicit user request. Keep colors centralized and check contrast. Preserve existing app design on maintenance tasks unless a theme migration is requested.
+## Reusable UI kit
+For new UI work, consult templates/design-system/README.md and reuse relevant AppPalette components from templates/design-system/components/. The optional --with-ui-kit generator flag copies the seven native draft files and connects UiTokens to the theme. Use only needed components in existing projects. Keep the approved spacing, typography, radii and theme roles; do not introduce unrelated screens. The visual catalog is not evidence of native implementation or build success. Finish and test specialized features when required.
 ## Capability routing
 - UI: Compose, Material 3 Expressive, tokens, components, navigation and adaptive layouts.
 - Structured local data: Room; simple preferences: DataStore.

@@ -3,6 +3,7 @@ Build any native Android app: utilities, productivity, education, commerce, medi
 ## Default starter
 Kotlin, Compose, Material 3 Expressive, design tokens, Navigation Compose and ViewModel/StateFlow. Neutral home and settings screens; replace them with requested features. Room, DataStore, Hilt, Canvas and BigDecimal are opt-in capabilities rather than compulsory dependencies.
 The starter uses Sky light / Slate Rose dark colors (12 source palettes are available in code), with persistent System / Light / Dark mode. See [color reference](references/color-system.md).
+The optional UI kit is available with `--with-ui-kit`; see [native draft and status](templates/design-system/README.md).
 ## Install in Codex
 Clone the repository and run `python scripts/install-skill.py --user` or `python scripts/install-skill.py --project /path/to/project`. Reload the agent and invoke $android-development.
 ## Generate
