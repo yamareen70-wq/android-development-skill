@@ -13,6 +13,7 @@ android {
         applicationId = "skill.template"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
+        resourceConfigurations += listOf("en", "ar")
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -22,7 +23,7 @@ android {
     }
     lint {
         abortOnError = true
-        fatal += setOf("HardcodedText", "SetTextI18n", "MissingTranslation")
+        fatal += setOf("HardcodedText", "SetTextI18n", "MissingTranslation", "ExtraTranslation", "StringFormatMatches", "StringFormatInvalid")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())

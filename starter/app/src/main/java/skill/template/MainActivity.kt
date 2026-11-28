@@ -1,6 +1,7 @@
 package skill.template
 
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,24 +18,32 @@ import androidx.navigation.compose.*
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.localizedContext(newBase))
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { vm.settings.value == null }
+        AppLanguage.migrateLegacySelection(this)
         enableEdgeToEdge()
         setContent {
+            var languageError by remember { mutableStateOf(false) }
+            val language = AppLanguage.current(this)
             val settings by vm.settings.collectAsStateWithLifecycle()
             val error by vm.storageError.collectAsStateWithLifecycle()
             settings?.let { state ->
                 SkillTheme(state) {
                     ApplyThemeSystemBars(MaterialTheme.colorScheme.surfaceContainer)
-                    App(vm, state, error)
+                    App(vm, state, error, language, languageError) { mode ->
+                        languageError = !AppLanguage.select(this, mode)
+                    }
                 }
             }
         }
     }
 }
-@Composable private fun App(vm: AppViewModel, settings: ThemeSettings, error: Boolean) {
+@Composable private fun App(vm: AppViewModel, settings: ThemeSettings, error: Boolean, language: LanguageMode, languageError: Boolean, onLanguage: (LanguageMode) -> Unit) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     Scaffold(bottomBar = {
@@ -53,7 +62,7 @@ class MainActivity : ComponentActivity() {
                     Text(stringResource(R.string.welcome))
                 }
             }
-            composable(Routes.SETTINGS) { AppearanceScreen(settings, vm::update, vm::reset, error, vm::retryStorage) }
+            composable(Routes.SETTINGS) { AppearanceScreen(settings, vm::update, vm::reset, error, vm::retryStorage, language, languageError, onLanguage) }
         }
     }
 }

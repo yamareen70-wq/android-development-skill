@@ -40,4 +40,9 @@
     <string name="palette_berry_day">توت نهاري</string>
     <string name="palette_jade_night">يشم ليلي</string>
     <string name="palette_forest_night">غابة ليلية</string>
+    <string name="app_language">اللغة</string>
+    <string name="language_automatic">تلقائي (لغة النظام)</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">الإنجليزية</string>
+    <string name="language_save_error">تعذر حفظ اللغة. يرجى المحاولة مجدداً.</string>
 </resources>

@@ -1,2 +1,4 @@
 # Project scaffold
 Create an Empty Activity project in Android Studio with Kotlin and Compose. Keep the generated compatible AGP/Kotlin/Gradle configuration and wrapper. Add dependencies via a version catalog; verify Compose BOM and KSP compatibility. Suggested packages: ui/theme, ui/components, feature, domain, data/local, data/preferences. Add the required templates selectively. Use applicationContext for persistence singletons. Build with assembleDebug, testDebugUnitTest and lintDebug.
+
+Use the canonical starter generator for every new app, including mandatory app language selection and translations. The minimal MainActivity.kt example is not a complete app and must be integrated with AppLanguage.kt, LanguageMode.kt, LanguageSettings.kt, localized resources and manifest localeConfig from starter/.

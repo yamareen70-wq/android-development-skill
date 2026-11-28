@@ -16,10 +16,11 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeSettings) -> Unit, reset: () -> Unit, error: Boolean = false, retry: () -> Unit = {}) {
+fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeSettings) -> Unit, reset: () -> Unit, error: Boolean = false, retry: () -> Unit = {}, language: LanguageMode, languageError: Boolean, onLanguage: (LanguageMode) -> Unit) {
     var resetDialog by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        LanguageSettings(language, onLanguage, languageError)
         Text(stringResource(R.string.appearance), style = MaterialTheme.typography.headlineMedium)
         if(error) ElevatedCard {
             Column(Modifier.padding(Spacing.medium)) {

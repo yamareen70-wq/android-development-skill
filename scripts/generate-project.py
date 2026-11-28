@@ -4,12 +4,16 @@ from xml.sax.saxutils import escape
 p=argparse.ArgumentParser()
 p.add_argument("destination",type=Path)
 p.add_argument("--package",required=True)
-p.add_argument("--name",default="Android App")
+p.add_argument("--name",default="Android App",help="English app name")
+p.add_argument("--name-ar",default=None,help="Arabic app name; required for a custom English name")
 p.add_argument("--with-ui-kit",action="store_true",help="Include reusable AppPalette Compose component drafts")
 a=p.parse_args()
 if not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+",a.package): p.error("Use a valid lowercase Java package")
 if a.destination.exists(): p.error("Destination must not exist")
-if not a.name.strip() or len(a.name)>100: p.error("Invalid app name")
+if a.name_ar is None:
+    if a.name != "Android App": p.error("Supply --name-ar for the localized app name")
+    a.name_ar = "تطبيق أندرويد"
+if any(not n.strip() or len(n)>100 for n in (a.name, a.name_ar)): p.error("Invalid app name")
 root=Path(__file__).resolve().parents[1]
 shutil.copytree(root/"starter",a.destination,ignore=shutil.ignore_patterns("build",".gradle","local.properties",".idea"))
 if a.with_ui_kit:
@@ -21,7 +25,8 @@ for f in a.destination.rglob("*"):
         f.write_text(f.read_text(encoding="utf-8").replace("skill.template",a.package),encoding="utf-8")
 for f in (a.destination/"app/src/main/res").glob("values*/strings.xml"):
     s=f.read_text(encoding="utf-8")
-    name=escape(a.name.replace("\\","\\\\").replace("'","\\'").replace('"','\\"'))
+    localized_name = a.name_ar if f.parent.name == "values-ar" else a.name
+    name=escape(localized_name.replace("\\","\\\\").replace("'","\\'").replace('"','\\"'))
     s=re.sub(r'(<string name="app_name">).*?(</string>)',lambda m:m[1]+name+m[2],s)
     f.write_text(s,encoding="utf-8")
 subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(a.destination)], check=True)
