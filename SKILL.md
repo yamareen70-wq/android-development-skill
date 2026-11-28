@@ -1,22 +1,26 @@
 ---
 name: android-development
-description: Build, review, and repair native Android apps with Kotlin, Jetpack Compose, Material 3 Expressive, reusable design systems, Room, DataStore, and optional precision math and Canvas rendering.
+description: Build, extend, review, debug and test any native Android application using Kotlin and Jetpack Compose, Material 3 Expressive and a reusable design system. Select persistence, graphics, math, networking and device integrations only as required.
 ---
-# Android development
-Use this skill when creating or modifying native Android apps. Inspect the existing project before editing. Preserve working features and user data.
+# General Android development skill
+This is a domain-independent skill, not a calculator generator.
 ## Workflow
-1. Identify features, target devices, minimum SDK, localization, storage and permissions. Choose the simplest architecture that meets requirements.
-2. Verify Kotlin, AGP, JDK, Gradle, Compose compiler, BOM, KSP and library compatibility against official documentation. Pin versions in a version catalog; never invent APIs or use dynamic versions. Prefer stable APIs; isolate experimental Expressive APIs with explicit opt-in when needed.
-3. Use Kotlin, Gradle Kotlin DSL, Compose, Material 3, ViewModel, immutable UI state, unidirectional data flow and lifecycle-aware collection. Separate UI, domain and data as needed; avoid unnecessary modules.
-4. Read references/design.md for every UI task, references/math.md for math and graphing, references/storage.md for persistence, and references/quality.md before delivery.
-5. Implement complete features including error, loading and empty states; avoid placeholder buttons and fake functionality. Use least privilege and avoid logging private data.
-6. Run Gradle build, unit tests and lint; run instrumented tests when a device exists. Fix errors iteratively. Report actual results and any unverified steps; never claim a build passed without evidence.
-7. Deliver complete changed files, paths, dependency changes and build instructions. Do not silently change app ID, signing configuration or database schema.
-## Defaults
-Native Android only unless asked otherwise. Support light/dark and Arabic/English RTL when relevant. Use Room, DataStore, BigDecimal, Math Engine and Canvas only when the application needs them, not as mandatory dependencies for every app.
-
-## Source templates
-Read templates/README.md, select relevant source templates, adapt package names and verify dependencies. Do not copy every template indiscriminately. Read examples/calculator.md for integration and tests/README.md for testing. Source templates are not a standalone build. Run python scripts/check-skill.py to check required files.
-
-## Full starter and generation
-Read starter/README.md. Generate an isolated project with `python scripts/generate-project.py path/to/new-project --package com.example.app`. Use the included Hilt, Navigation Compose, StateFlow, Room, DataStore and MaterialExpressiveTheme integration as a baseline. Run Android build/test/lint and report actual results. Do not claim the sample sine plot supports arbitrary functions or that Double transcendental functions are exact. Install this skill using scripts/install-skill.py; see README.
+1. Inspect existing code, requirements, build configuration and conventions. Identify user journeys, data models, permissions, target SDK, offline needs, security, accessibility and device constraints.
+2. Select the minimum necessary architecture and dependencies. Default to Kotlin, Compose, Material 3 (Expressive where supported), lifecycle-aware state and unidirectional data flow. Preserve existing architecture when modifying projects unless migration is requested.
+3. Verify actual APIs and compatible versions from official documentation before dependency changes. Never invent APIs or claim a build passed without running it.
+4. For new projects use starter/ or scripts/generate-project.py. Replace neutral sample screens with the actual requested features. Never add calculator, graph, history or math UI unless requested.
+5. Read references/architecture.md, references/design.md and references/quality.md; choose other references only for relevant capabilities.
+6. Implement real end-to-end features with loading, empty, error, permission and offline states as applicable. Use resource strings, light/dark, responsive layouts, RTL, accessible semantics and least privilege.
+7. Build, lint and test; report observed outcomes and limitations. Preserve existing data, application ID and signing config.
+## Capability routing
+- UI: Compose, Material 3 Expressive, tokens, components, navigation and adaptive layouts.
+- Structured local data: Room; simple preferences: DataStore.
+- DI: Hilt when dependency graph warrants it; otherwise constructor injection.
+- Remote data: typed API client, repository, timeout/error handling and caching as required.
+- Background work: WorkManager for deferrable persistent work.
+- Files/media/camera/device features: official Android APIs and appropriate permission flows.
+- Canvas: only for custom graphics, charts, drawing or visualization.
+- BigDecimal/math engine: only for financial/scientific/precision calculations.
+- Tests: unit, integration, Compose UI and migration tests according to risk.
+## Resources
+templates/ contains opt-in components; examples/calculator/ is an optional example, never the default project. See references/capabilities.md for selection rules. See README.md for installation and generator commands.

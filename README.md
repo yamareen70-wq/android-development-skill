@@ -1,13 +1,11 @@
-# Android development skill
-Reusable Android development skill for Codex and compatible agents. Kotlin, Jetpack Compose, Material 3 Expressive, design tokens, BigDecimal math, Canvas, Room, DataStore, Hilt and Navigation Compose.
-## Install
-Clone the repository, then run `python scripts/install-skill.py --project /path/to/project` or `python scripts/install-skill.py --user`. Restart/reload your agent if necessary and invoke $android-development.
+# General Android Development Skill
+Build any native Android app: utilities, productivity, education, commerce, media, business, offline tools and more. The skill is not tied to any application category.
+## Default starter
+Kotlin, Compose, Material 3 Expressive, design tokens, Navigation Compose and ViewModel/StateFlow. Neutral home and settings screens; replace them with requested features. Room, DataStore, Hilt, Canvas and BigDecimal are opt-in capabilities rather than compulsory dependencies.
+## Install in Codex
+Clone the repository and run `python scripts/install-skill.py --user` or `python scripts/install-skill.py --project /path/to/project`. Reload the agent and invoke $android-development.
 ## Generate
-Run `python scripts/generate-project.py ../my-app --package com.example.myapp`. See starter/README.md for Android SDK/JDK/Gradle requirements. No existing directory is overwritten.
-## Verification
-Run `python scripts/check-skill.py`, then build the starter using Gradle. CI configuration is separate from evidence of passing tests. See references/quality.md.
-## Sources
-- https://developer.android.com/build/releases/agp-8-13-0-release-notes
-- https://developer.android.com/jetpack/androidx/releases/compose-material3
-- https://developer.android.com/training/dependency-injection/hilt-android
-- https://developers.openai.com/api/reference/cli
+`python scripts/generate-project.py ../MyApp --package com.example.myapp --name "My App"`
+See starter/README.md for build instructions. Choose optional components using references/capabilities.md. The previous calculator sample is preserved in examples/calculator/ as a separate demonstration.
+## Validation
+Run `python scripts/check-skill.py` and Android build/test/lint. See GitHub Actions for observed outcomes.
