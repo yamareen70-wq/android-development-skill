@@ -1,5 +1,6 @@
 package skill.template
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,6 +19,10 @@ import kotlin.math.roundToInt
 @Composable
 fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeSettings) -> Unit, reset: () -> Unit, error: Boolean = false, retry: () -> Unit = {}, language: LanguageMode, languageError: Boolean, onLanguage: (LanguageMode) -> Unit) {
     var resetDialog by remember { mutableStateOf(false) }
+    val systemDark = isSystemInDarkTheme()
+    val activeDark = settings.isDark(systemDark)
+    val activePalette = settings.palette(systemDark)
+    val activePalettes = settings.availablePalettes(systemDark)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         LanguageSettings(language, onLanguage, languageError)
@@ -29,8 +34,11 @@ fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeS
             }
         }
         ChoiceSection(stringResource(R.string.theme_mode), listOf(ThemeMode.SYSTEM to stringResource(R.string.system_theme), ThemeMode.LIGHT to stringResource(R.string.light_theme), ThemeMode.DARK to stringResource(R.string.dark_theme)), settings.mode) { choice -> update { it.copy(mode = choice) } }
-        PaletteSection(stringResource(R.string.light_palette), false, settings.lightPalette) { choice -> update { it.copy(lightPalette = choice) } }
-        PaletteSection(stringResource(R.string.dark_palette), true, settings.darkPalette) { choice -> update { it.copy(darkPalette = choice) } }
+        PaletteSection(
+            title = stringResource(if (activeDark) R.string.dark_palette else R.string.light_palette),
+            palettes = activePalettes,
+            selected = activePalette
+        ) { choice -> update { it.withPalette(choice) } }
         ChoiceSection(stringResource(R.string.font_family), listOf(AppFont.SYSTEM to stringResource(R.string.font_system), AppFont.SANS to stringResource(R.string.font_sans), AppFont.SERIF to stringResource(R.string.font_serif), AppFont.MONOSPACE to stringResource(R.string.font_mono)), settings.font) { choice -> update { it.copy(font = choice) } }
         ElevatedCard {
             var size by remember(settings.fontPercent) { mutableFloatStateOf(settings.fontPercent.toFloat()) }
@@ -45,8 +53,7 @@ fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeS
         ListItem(headlineContent = { Text(stringResource(R.string.expressive_motion)) }, supportingContent = { Text(stringResource(R.string.motion_description)) },
             trailingContent = { Switch(checked = settings.expressiveMotion, onCheckedChange = { value -> update { it.copy(expressiveMotion = value) } }) })
         Text(stringResource(R.string.preview), style = MaterialTheme.typography.titleLarge)
-        ThemePreview(settings.copy(mode = ThemeMode.LIGHT))
-        ThemePreview(settings.copy(mode = ThemeMode.DARK))
+        ThemePreview(settings.copy(mode = if (activeDark) ThemeMode.DARK else ThemeMode.LIGHT))
         OutlinedButton(onClick = { resetDialog = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.reset_appearance)) }
     }
     if(resetDialog) AlertDialog(onDismissRequest = { resetDialog = false },
@@ -67,11 +74,11 @@ fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeS
         }
     }
 }
-@Composable private fun PaletteSection(title: String, dark: Boolean, selected: AppPalette, onSelect: (AppPalette) -> Unit) {
+@Composable private fun PaletteSection(title: String, palettes: List<AppPalette>, selected: AppPalette, onSelect: (AppPalette) -> Unit) {
     Text(title, style = MaterialTheme.typography.titleMedium)
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.selectableGroup()) {
-            AppPalette.entries.filter { it.dark == dark }.forEach { palette ->
+            palettes.forEach { palette ->
                 val name = paletteLabel(palette)
                 val colors = paletteColors(palette)
                 val support = paletteSupport()

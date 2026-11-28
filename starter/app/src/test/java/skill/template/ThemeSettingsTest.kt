@@ -11,6 +11,35 @@ class ThemeSettingsTest {
         assertEquals(AppPalette.SKY, s.copy(mode = ThemeMode.LIGHT).palette(true))
         assertEquals(AppPalette.SLATE_ROSE, s.copy(mode = ThemeMode.DARK).palette(false))
     }
+    @Test fun availablePalettesFollowEffectiveTheme() {
+        for (systemDark in listOf(false, true)) {
+            for (mode in ThemeMode.entries) {
+                val settings = ThemeSettings(mode = mode)
+                val expectedDark = when (mode) {
+                    ThemeMode.SYSTEM -> systemDark
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.DARK -> true
+                }
+                val available = settings.availablePalettes(systemDark)
+                assertEquals(AppPalette.entries.filter { it.dark == expectedDark }, available)
+                assertTrue(available.contains(settings.palette(systemDark)))
+                assertTrue(available.isNotEmpty())
+            }
+        }
+    }
+
+    @Test fun paletteSelectionsAreIndependentAcrossThemeChanges() {
+        val selected = ThemeSettings().withPalette(AppPalette.LEAF).withPalette(AppPalette.PURE_BLACK)
+        assertEquals(AppPalette.LEAF, selected.lightPalette)
+        assertEquals(AppPalette.PURE_BLACK, selected.darkPalette)
+        assertEquals(AppPalette.LEAF, selected.palette(false))
+        assertEquals(AppPalette.PURE_BLACK, selected.palette(true))
+        assertEquals(AppPalette.LEAF, selected.copy(mode = ThemeMode.LIGHT).palette(true))
+        assertEquals(AppPalette.PURE_BLACK, selected.copy(mode = ThemeMode.DARK).palette(false))
+        assertEquals(AppPalette.LEAF, selected.withPalette(AppPalette.FOREST_NIGHT).lightPalette)
+        assertEquals(AppPalette.PURE_BLACK, selected.withPalette(AppPalette.OCEAN_BLUE).darkPalette)
+    }
+
     @Test fun invalidValuesAreNormalized() {
         val s = ThemeSettings(lightPalette = AppPalette.PURE_BLACK, darkPalette = AppPalette.SKY, fontPercent = 999).normalized()
         assertEquals(AppPalette.SKY, s.lightPalette)

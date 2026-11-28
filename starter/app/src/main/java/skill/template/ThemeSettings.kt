@@ -25,6 +25,13 @@ data class ThemeSettings(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
+    fun availablePalettes(systemDark: Boolean): List<AppPalette> =
+        AppPalette.entries.filter { it.dark == isDark(systemDark) }
+
+    // Update only the chosen palette family, preserving the other theme's preference.
+    fun withPalette(choice: AppPalette): ThemeSettings =
+        if (choice.dark) copy(darkPalette = choice) else copy(lightPalette = choice)
+
     fun palette(systemDark: Boolean): AppPalette {
         val safe = normalized()
         return if (safe.isDark(systemDark)) safe.darkPalette else safe.lightPalette
