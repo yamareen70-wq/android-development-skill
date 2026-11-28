@@ -5,6 +5,4 @@ Python 3 is required for the mandatory preBuild UI resource check (set PYTHON to
 
 All palette values are defined in app/src/main/res/values*/colors.xml. Kotlin resolves them by resource ID; no theme-file exemptions. The JVM palette tests read the real XML resource values.
 
-
-## Mandatory localization and language selection
-Every newly generated app MUST include the canonical language system from starter/: Automatic (system), Arabic and English, with persisted selection, RTL/LTR and Android 13+ system per-app language integration. Use references/localization.md. Every app-owned display string must be sourced from matching default English and Arabic Android resources or genuine user/domain data. No direct literals, intermediate string constants, enum names or raw exception messages in UI. Never pass technical identifiers to display sinks. Classify each necessary non-UI source literal explicitly with a truthful technical-literal marker; no blanket exemptions. Run tools/check-translations.py, tools/check-ui-resources.py and Android Lint before delivery; fix failures, never suppress them. Existing apps must integrate the language system without losing other languages or preferences.
+Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).

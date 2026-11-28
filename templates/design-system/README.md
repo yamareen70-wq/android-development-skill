@@ -1,11 +1,11 @@
-# AppPalette UI Kit — approved visual direction, native draft v0.1
+# AppPalette UI Kit — native component templates
 
-The approved visual catalog contains 171 visual examples; only the seven Kotlin files in components/ are currently native templates. They are unverified by Android compilation. Do not treat visual specifications as working native implementations.
+The seven Kotlin files in components/ are the available native templates. CI run 46113539767 compiled the previous kit; later changes require their own CI result. No visual catalog is distributed here.
 
 ## Use
 Generate a neutral starter with `python scripts/generate-project.py ../MyApp --package com.example.myapp --with-ui-kit`, or copy the relevant components/ files and their dependencies into an existing app and adapt packages. Keep the existing SkillTheme and AppPalette. The canonical generated starter supplies live ThemeSettings and ThemeTokens. UiTokens delegates to them and MaterialTheme; do not use the old standalone theme alone with this kit. Copy the complete advanced appearance implementation and resources when integrating into another app. Use localized caller-supplied strings, accessible labels and real callbacks. Keep unrelated features opt-in. Do not add extra libraries automatically.
 
-## Native draft coverage
+## Component coverage
 - UiTokens: sizes, typography, spacing, radii, borders.
 - Buttons: filled, outlined, tonal, elevated, text, destructive, loading, icon, toggle, FAB, segmented and official SplitButtonLayout.
 - Inputs: filled/outlined/password/number/text variants, official DockedSearchBar, switches, radio, checkbox, tri-state, range sliders and chips.
