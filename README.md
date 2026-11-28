@@ -14,3 +14,6 @@ Run `python scripts/check-skill.py` and Android build/test/lint. See GitHub Acti
 
 ## Mandatory Material 3 policy
 All app-owned standard UI uses official Compose Material 3 components. See [policy](references/material3-policy.md) and run `python scripts/check-material3.py` before build.
+
+## Appearance system
+See [appearance system](references/appearance.md). The starter includes centralized, persistent appearance preferences and bilingual Material 3 settings.

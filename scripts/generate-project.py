@@ -16,12 +16,6 @@ if a.with_ui_kit:
     source=root/"templates/design-system/components"
     target=a.destination/"app/src/main/java/skill/template/design"
     shutil.copytree(source,target)
-    theme=a.destination/"app/src/main/java/skill/template/SkillTheme.kt"
-    s=theme.read_text(encoding="utf-8")
-    original="shapes = Shapes(medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp)),"
-    if original not in s: raise SystemExit("Starter theme integration needs updating")
-    s=s.replace(original,"shapes = skill.template.design.UiTokens.shapes,\n        typography = skill.template.design.UiTokens.typography,")
-    theme.write_text(s,encoding="utf-8")
 for f in a.destination.rglob("*"):
     if f.is_file() and f.suffix in (".kt",".kts",".xml"):
         f.write_text(f.read_text(encoding="utf-8").replace("skill.template",a.package),encoding="utf-8")

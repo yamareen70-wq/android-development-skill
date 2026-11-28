@@ -1,22 +1,28 @@
 package skill.template
 import android.app.Application
-import android.content.Context
 import androidx.lifecycle.AndroidViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import java.io.IOException
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = application.getSharedPreferences("appearance", Context.MODE_PRIVATE)
-    private val _theme = MutableStateFlow(
-        runCatching { ThemeMode.valueOf(prefs.getString("theme_mode", "SYSTEM") ?: "SYSTEM") }
-            .getOrDefault(ThemeMode.SYSTEM)
-    )
-    val theme = _theme.asStateFlow()
+    private val preferences = ThemePreferences(application)
+    private val retry = MutableStateFlow(0)
+    private val _storageError = MutableStateFlow(false)
+    val storageError = _storageError.asStateFlow()
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    val settings: StateFlow<ThemeSettings?> = retry.flatMapLatest {
+        preferences.settings.onEach { _storageError.value = false }
+            .catch { if(it is IOException) { _storageError.value = true; emit(ThemeSettings()) } else throw it }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    fun setTheme(value: ThemeMode) {
-        prefs.edit().putString("theme_mode", value.name).apply()
-        _theme.value = value
+    fun update(transform: (ThemeSettings) -> ThemeSettings) {
+        viewModelScope.launch {
+            try { preferences.update(transform); _storageError.value = false }
+            catch(e: IOException) { _storageError.value = true }
+        }
     }
+    fun reset() = update { ThemeSettings() }
+    fun retryStorage() { retry.update { it + 1 } }
 }

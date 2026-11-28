@@ -1,1 +1,43 @@
-<resources><string name="app_name">تطبيق أندرويد</string><string name="home">الرئيسية</string><string name="settings">الإعدادات</string><string name="welcome">مرحباً</string><string name="system_theme">النظام</string><string name="light_theme">فاتح</string><string name="dark_theme">داكن</string></resources>
+<resources><string name="app_name">تطبيق أندرويد</string><string name="home">الرئيسية</string><string name="settings">الإعدادات</string><string name="welcome">مرحباً</string><string name="system_theme">النظام</string><string name="light_theme">فاتح</string><string name="dark_theme">داكن</string>
+    <string name="appearance">المظهر</string>
+    <string name="theme_mode">وضع الثيم</string>
+    <string name="light_palette">لوحة الألوان الفاتحة</string>
+    <string name="dark_palette">لوحة الألوان الداكنة</string>
+    <string name="font_family">نوع الخط</string>
+    <string name="font_system">خط النظام</string>
+    <string name="font_sans">خط بلا زوائد</string>
+    <string name="font_serif">خط بزوائد</string>
+    <string name="font_mono">خط ثابت العرض</string>
+    <string name="font_size_value">حجم النص: %1$d%%</string>
+    <string name="corners">استدارة الحواف</string>
+    <string name="small">قليلة</string>
+    <string name="medium">متوسطة</string>
+    <string name="large">كبيرة</string>
+    <string name="density">كثافة الواجهة</string>
+    <string name="compact">مضغوطة</string>
+    <string name="normal">عادية</string>
+    <string name="comfortable">مريحة</string>
+    <string name="expressive_motion">الحركات التعبيرية</string>
+    <string name="motion_description">استخدام حركات Material التعبيرية بدلاً من القياسية، مع احترام إعدادات النظام.</string>
+    <string name="preview">معاينة مباشرة</string>
+    <string name="preview_text">مثال على النص وتنسيق الواجهة</string>
+    <string name="preview_button">زر تجريبي</string>
+    <string name="preview_item">عنصر قائمة</string>
+    <string name="reset_appearance">استعادة المظهر الافتراضي</string>
+    <string name="reset_message">هل تريد استعادة إعدادات المظهر الافتراضية؟</string>
+    <string name="cancel">إلغاء</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="storage_error">تعذرت قراءة إعدادات المظهر أو حفظها.</string>
+    <string name="palette_sky">سماء</string>
+    <string name="palette_slate_rose">رمادي وردي</string>
+    <string name="palette_berry_night">توت ليلي</string>
+    <string name="palette_neon_violet">بنفسجي نيون</string>
+    <string name="palette_pure_black">أسود نقي</string>
+    <string name="palette_ocean_blue">أزرق محيطي</string>
+    <string name="palette_leaf">أخضر ورقي</string>
+    <string name="palette_charcoal_blue">فحمي أزرق</string>
+    <string name="palette_amber_navy">كحلي كهرماني</string>
+    <string name="palette_berry_day">توت نهاري</string>
+    <string name="palette_jade_night">يشم ليلي</string>
+    <string name="palette_forest_night">غابة ليلية</string>
+</resources>

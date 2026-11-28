@@ -23,3 +23,6 @@ Notes: OCEAN_BLUE text is ARGB #DE000000. SLATE_ROSE source primary text attribu
 
 ## Usage
 Copy the appropriate SkillTheme.kt (Material 3 or Expressive), change package, and use Material 3 1.4.0 or a verified compatible later version. Call SkillTheme with the system-derived dark boolean or explicit light/dark. Optional palette overrides: lightPalette = AppPalette.LEAF, darkPalette = AppPalette.FOREST_NIGHT. Default starter exposes only System / Light / Dark and persists the selected mode; other palettes are configurable in code rather than requiring an extra settings UI. Existing apps should use their existing preference storage rather than add another store. Recheck all foreground/background pairings on real screens and previews, including accessibility and system bar contrast.
+
+## Advanced starter mapping
+The generated starter's AppPalette.kt keeps exact source values and uses more distinct derived secondary/tertiary roles, surface levels and selected-light-palette fixed accents. Semantic colors are in SemanticColors.kt. The basic standalone SkillTheme templates retain the earlier mapping until explicitly migrated. See appearance.md.

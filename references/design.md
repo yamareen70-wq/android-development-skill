@@ -8,3 +8,5 @@
 - Use templates/design-system/components/ for the approved AppPalette UI Kit draft. Prefer caller-owned state and localized labels. See templates/design-system/README.md for verified scope and pending native work.
 
 - Mandatory: follow [Material 3 only policy](material3-policy.md). Do not build lookalikes for official components. Compose layout primitives and domain graphics are permitted; all standard controls must use official Material 3 APIs.
+
+- The starter's canonical appearance system is documented in appearance.md. Use it for generated projects; standalone older SkillTheme templates are simple fixed-palette alternatives, not the advanced settings system.

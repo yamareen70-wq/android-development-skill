@@ -1,0 +1,32 @@
+package skill.template
+
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+enum class CornerStyle { SMALL, MEDIUM, LARGE }
+enum class InterfaceDensity { COMPACT, NORMAL, COMFORTABLE }
+enum class AppFont { SYSTEM, SANS, SERIF, MONOSPACE }
+
+data class ThemeSettings(
+    val mode: ThemeMode = ThemeMode.SYSTEM,
+    val lightPalette: AppPalette = AppPalette.SKY,
+    val darkPalette: AppPalette = AppPalette.SLATE_ROSE,
+    val font: AppFont = AppFont.SYSTEM,
+    val fontPercent: Int = 100,
+    val corners: CornerStyle = CornerStyle.MEDIUM,
+    val density: InterfaceDensity = InterfaceDensity.NORMAL,
+    val expressiveMotion: Boolean = true
+) {
+    fun normalized() = copy(
+        lightPalette = lightPalette.takeUnless { it.dark } ?: AppPalette.SKY,
+        darkPalette = darkPalette.takeIf { it.dark } ?: AppPalette.SLATE_ROSE,
+        fontPercent = fontPercent.coerceIn(85, 130)
+    )
+    fun isDark(systemDark: Boolean) = when(mode) {
+        ThemeMode.SYSTEM -> systemDark
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    fun palette(systemDark: Boolean): AppPalette {
+        val safe = normalized()
+        return if (safe.isDark(systemDark)) safe.darkPalette else safe.lightPalette
+    }
+}

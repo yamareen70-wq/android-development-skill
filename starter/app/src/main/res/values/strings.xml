@@ -1,1 +1,43 @@
-<resources><string name="app_name">Android App</string><string name="home">Home</string><string name="settings">Settings</string><string name="welcome">Welcome</string><string name="system_theme">System</string><string name="light_theme">Light</string><string name="dark_theme">Dark</string></resources>
+<resources><string name="app_name">Android App</string><string name="home">Home</string><string name="settings">Settings</string><string name="welcome">Welcome</string><string name="system_theme">System</string><string name="light_theme">Light</string><string name="dark_theme">Dark</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_mode">Theme mode</string>
+    <string name="light_palette">Light palette</string>
+    <string name="dark_palette">Dark palette</string>
+    <string name="font_family">Font family</string>
+    <string name="font_system">System</string>
+    <string name="font_sans">Sans serif</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_size_value">Text size: %1$d%%</string>
+    <string name="corners">Corners</string>
+    <string name="small">Small</string>
+    <string name="medium">Medium</string>
+    <string name="large">Large</string>
+    <string name="density">Layout density</string>
+    <string name="compact">Compact</string>
+    <string name="normal">Normal</string>
+    <string name="comfortable">Comfortable</string>
+    <string name="expressive_motion">Expressive motion</string>
+    <string name="motion_description">Use expressive rather than standard Material motion. System animation settings still apply.</string>
+    <string name="preview">Live preview</string>
+    <string name="preview_text">Example text and layout</string>
+    <string name="preview_button">Example button</string>
+    <string name="preview_item">List item</string>
+    <string name="reset_appearance">Reset appearance</string>
+    <string name="reset_message">Restore default appearance settings?</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="storage_error">Could not read or save appearance settings.</string>
+    <string name="palette_sky">Sky</string>
+    <string name="palette_slate_rose">Slate Rose</string>
+    <string name="palette_berry_night">Berry Night</string>
+    <string name="palette_neon_violet">Neon Violet</string>
+    <string name="palette_pure_black">Pure Black</string>
+    <string name="palette_ocean_blue">Ocean Blue</string>
+    <string name="palette_leaf">Leaf</string>
+    <string name="palette_charcoal_blue">Charcoal Blue</string>
+    <string name="palette_amber_navy">Amber Navy</string>
+    <string name="palette_berry_day">Berry Day</string>
+    <string name="palette_jade_night">Jade Night</string>
+    <string name="palette_forest_night">Forest Night</string>
+</resources>

@@ -1,0 +1,112 @@
+package skill.template
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeSettings) -> Unit, reset: () -> Unit, error: Boolean = false, retry: () -> Unit = {}) {
+    var resetDialog by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.medium),
+        verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        Text(stringResource(R.string.appearance), style = MaterialTheme.typography.headlineMedium)
+        if(error) ElevatedCard {
+            Column(Modifier.padding(Spacing.medium)) {
+                Text(stringResource(R.string.storage_error), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = retry) { Text(stringResource(R.string.retry)) }
+            }
+        }
+        ChoiceSection(stringResource(R.string.theme_mode), listOf(ThemeMode.SYSTEM to stringResource(R.string.system_theme), ThemeMode.LIGHT to stringResource(R.string.light_theme), ThemeMode.DARK to stringResource(R.string.dark_theme)), settings.mode) { choice -> update { it.copy(mode = choice) } }
+        PaletteSection(stringResource(R.string.light_palette), false, settings.lightPalette) { choice -> update { it.copy(lightPalette = choice) } }
+        PaletteSection(stringResource(R.string.dark_palette), true, settings.darkPalette) { choice -> update { it.copy(darkPalette = choice) } }
+        ChoiceSection(stringResource(R.string.font_family), listOf(AppFont.SYSTEM to stringResource(R.string.font_system), AppFont.SANS to stringResource(R.string.font_sans), AppFont.SERIF to stringResource(R.string.font_serif), AppFont.MONOSPACE to stringResource(R.string.font_mono)), settings.font) { choice -> update { it.copy(font = choice) } }
+        ElevatedCard {
+            var size by remember(settings.fontPercent) { mutableFloatStateOf(settings.fontPercent.toFloat()) }
+            Column(Modifier.padding(Spacing.medium)) {
+                Text(stringResource(R.string.font_size_value, size.roundToInt()), style = MaterialTheme.typography.titleMedium)
+                Slider(value = size, onValueChange = { size = it }, valueRange = 85f..130f, steps = 8,
+                    onValueChangeFinished = { update { it.copy(fontPercent = size.roundToInt()) } })
+            }
+        }
+        ChoiceSection(stringResource(R.string.corners), listOf(CornerStyle.SMALL to stringResource(R.string.small), CornerStyle.MEDIUM to stringResource(R.string.medium), CornerStyle.LARGE to stringResource(R.string.large)), settings.corners) { choice -> update { it.copy(corners = choice) } }
+        ChoiceSection(stringResource(R.string.density), listOf(InterfaceDensity.COMPACT to stringResource(R.string.compact), InterfaceDensity.NORMAL to stringResource(R.string.normal), InterfaceDensity.COMFORTABLE to stringResource(R.string.comfortable)), settings.density) { choice -> update { it.copy(density = choice) } }
+        ListItem(headlineContent = { Text(stringResource(R.string.expressive_motion)) }, supportingContent = { Text(stringResource(R.string.motion_description)) },
+            trailingContent = { Switch(checked = settings.expressiveMotion, onCheckedChange = { value -> update { it.copy(expressiveMotion = value) } }) })
+        Text(stringResource(R.string.preview), style = MaterialTheme.typography.titleLarge)
+        ThemePreview(settings.copy(mode = ThemeMode.LIGHT))
+        ThemePreview(settings.copy(mode = ThemeMode.DARK))
+        OutlinedButton(onClick = { resetDialog = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.reset_appearance)) }
+    }
+    if(resetDialog) AlertDialog(onDismissRequest = { resetDialog = false },
+        title = { Text(stringResource(R.string.reset_appearance)) },
+        text = { Text(stringResource(R.string.reset_message)) },
+        confirmButton = { TextButton(onClick = { reset(); resetDialog = false }) { Text(stringResource(R.string.reset_appearance)) } },
+        dismissButton = { TextButton(onClick = { resetDialog = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+@Composable private fun <T> ChoiceSection(title: String, choices: List<Pair<T,String>>, selected: T, onSelect: (T) -> Unit) {
+    Text(title, style = MaterialTheme.typography.titleMedium)
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.selectableGroup()) {
+            choices.forEach { (value, label) ->
+                ListItem(headlineContent = { Text(label) }, modifier = Modifier.selectable(value == selected, onClick = { onSelect(value) }, role = Role.RadioButton),
+                    trailingContent = { RadioButton(value == selected, onClick = null) })
+            }
+        }
+    }
+}
+@Composable private fun PaletteSection(title: String, dark: Boolean, selected: AppPalette, onSelect: (AppPalette) -> Unit) {
+    Text(title, style = MaterialTheme.typography.titleMedium)
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.selectableGroup()) {
+            AppPalette.entries.filter { it.dark == dark }.forEach { palette ->
+                val name = paletteLabel(palette)
+                ListItem(headlineContent = { Text(name) }, leadingContent = {
+                    Surface(shape = MaterialTheme.shapes.medium, color = palette.background, contentColor = bestInk(palette.background)) {
+                        Surface(Modifier.padding(8.dp).size(22.dp), shape = MaterialTheme.shapes.small, color = palette.accent) {}
+                    }
+                }, modifier = Modifier.selectable(palette == selected, onClick = { onSelect(palette) }, role = Role.RadioButton),
+                    trailingContent = { RadioButton(palette == selected, onClick = null) })
+            }
+        }
+    }
+}
+@Composable private fun paletteLabel(p: AppPalette): String = stringResource(when(p) {
+    AppPalette.SKY -> R.string.palette_sky
+    AppPalette.SLATE_ROSE -> R.string.palette_slate_rose
+    AppPalette.BERRY_NIGHT -> R.string.palette_berry_night
+    AppPalette.NEON_VIOLET -> R.string.palette_neon_violet
+    AppPalette.PURE_BLACK -> R.string.palette_pure_black
+    AppPalette.OCEAN_BLUE -> R.string.palette_ocean_blue
+    AppPalette.LEAF -> R.string.palette_leaf
+    AppPalette.CHARCOAL_BLUE -> R.string.palette_charcoal_blue
+    AppPalette.AMBER_NAVY -> R.string.palette_amber_navy
+    AppPalette.BERRY_DAY -> R.string.palette_berry_day
+    AppPalette.JADE_NIGHT -> R.string.palette_jade_night
+    AppPalette.FOREST_NIGHT -> R.string.palette_forest_night
+})
+@Composable fun ThemePreview(settings: ThemeSettings) {
+    SkillTheme(settings) {
+        val c = MaterialTheme.colorScheme
+        Surface(color = c.surface, contentColor = c.onSurface, shape = MaterialTheme.shapes.large, border = androidx.compose.foundation.BorderStroke(1.dp, c.outlineVariant)) {
+            Column(Modifier.fillMaxWidth().padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                Text(stringResource(if(settings.mode == ThemeMode.DARK) R.string.dark_theme else R.string.light_theme), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.preview_text))
+                // Preview control performs no domain action; show it as a disabled sample.
+                Button(onClick = {}, enabled = false) { Text(stringResource(R.string.preview_button)) }
+                ListItem(headlineContent = { Text(stringResource(R.string.preview_item)) }, supportingContent = { Text(stringResource(R.string.preview_text)) })
+            }
+        }
+    }
+}
