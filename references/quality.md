@@ -8,3 +8,6 @@
 - Run `python scripts/check-material3.py` and `python scripts/check-material3.py /path/to/generated-app`. Resolve banned legacy UI imports, dependencies and layout resources. Inspect official component use manually, then build/test/lint.
 
 Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).
+
+## Pre-publication gates
+Read project-delivery.md. Run all three static checks together via generated `python tools/preflight.py`, then `--compile` for fast feedback and `--build` for full verification. Compile UI and resource changes as a coherent set; never commit dangling resource IDs or imports. A failed guard is evidence of a defect, not a reason to suppress checks. Add regression tests for every reproducible bug. Use feature branch CI when compilation is unavailable locally; verify the exact head SHA and inspect the first causal failure. Preserve reports even on failure. A successful static gate is not a successful APK build or device test.

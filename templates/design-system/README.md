@@ -20,3 +20,5 @@ Specialized pickers, OTP/PIN, autocomplete, masks, extended overlays, adaptive t
 Default: Sky light / Slate Rose dark, system/light/dark persistence. Advanced appearance is documented in ../../references/appearance.md. Button 24dp, card 20dp, field 16dp, dialog 28dp, minimum touch target 48dp. No upstream UI is copied.
 
 Strict Material 3: follow ../../references/material3-policy.md. The visual skeleton/shimmer preview is not a native Material 3 widget and is not implemented as a custom replacement. Use official progress indicators. The previous mock split button and search field are replaced with official Material 3 components. Build verification is still required.
+
+The canonical starter uses simplified appearance controls and fixed defaults documented in ../../references/appearance.md. Reuse its connected groups and theme tokens; do not add removed settings back through optional UI kit components. For specialized editors use domain-specific layout and tests, not generic sample screens.

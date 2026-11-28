@@ -6,3 +6,5 @@ Python 3 is required for the mandatory preBuild UI resource check (set PYTHON to
 All palette values are defined in app/src/main/res/values*/colors.xml. Kotlin resolves them by resource ID; no theme-file exemptions. The JVM palette tests read the real XML resource values.
 
 Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).
+
+Default appearance: language and theme connected button groups, active-family accent-filled palette buttons, font-size slider and reset. English Serif; Arabic TheSans Plain when the licensed `app/src/main/res/font/the_sans_plain.ttf` or `.otf` resource is present, otherwise SansSerif. Small corners, normal density, expressive motion. No commercial font is bundled. Run `python tools/preflight.py` for all static gates, `python tools/preflight.py --compile` for compilation and resource processing, or `python tools/preflight.py --build` for the complete Gradle validation. The generated `.github/workflows/android.yml` runs those gates and publishes debug APK and reports. Check the exact head SHA. Commit source, resources, dependencies and tests together.

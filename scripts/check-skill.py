@@ -9,6 +9,9 @@ required += ["references/build-toolchain.md", "starter/gradle/libs.versions.toml
 required += ["references/localization.md", "starter/tools/check-translations.py", "starter/app/src/main/res/xml/locales_config.xml", "starter/app/src/test/java/skill/template/LanguageModeTest.kt"]
 required += ["starter/app/src/main/java/skill/template/"+name+".kt" for name in ("AppLanguage","LanguageMode","LanguageSettings")]
 required += ["starter/app/src/main/java/skill/template/ConnectedChoiceGroup.kt", "templates/android-project/ConnectedChoiceGroup.kt"]
+required += ["references/project-delivery.md","starter/tools/preflight.py","starter/tools/check-material3.py","starter/.github/workflows/android.yml","starter/app/src/main/java/skill/template/ArabicTypeface.kt","starter/app/src/main/res/drawable/ic_palette_check.xml"]
+if (root/"scripts/check-material3.py").read_bytes() != (root/"starter/tools/check-material3.py").read_bytes():
+    raise SystemExit("Material 3 guard copies differ")
 missing=[p for p in required if not (root/p).is_file()]
 if missing: raise SystemExit("Missing: "+", ".join(missing))
 assert not list((root/"starter").rglob("MathEngine.kt"))

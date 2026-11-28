@@ -12,3 +12,5 @@ Test on API 24–32 and 33+: System→Arabic→English→System, relaunch, proce
 Official documentation: https://developer.android.com/guide/topics/resources/app-languages and https://developer.android.com/training/basics/supporting-devices/languages
 
 Display the three language modes using the shared official Material 3 connected single-select button group (ConnectedChoiceGroup.kt); use localized short labels, preserve the selected mode and RTL direction, and allow text to wrap at large font sizes.
+
+Add default and Arabic resources in the same atomic change as their Kotlin references. For mathematical labels use matching bilingual resource entries with correct Android backslash escaping; never add formatted=false to bypass a percent-related failure. For unformatted literal percent, verify AAPT/Lint without disabling the formatting check. Select locale-aware typography via the actual resource locale, not the system language alone. See appearance.md and project-delivery.md.

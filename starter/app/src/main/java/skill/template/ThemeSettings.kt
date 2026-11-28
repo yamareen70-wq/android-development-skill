@@ -9,15 +9,19 @@ data class ThemeSettings(
     val mode: ThemeMode = ThemeMode.SYSTEM,
     val lightPalette: AppPalette = AppPalette.SKY,
     val darkPalette: AppPalette = AppPalette.SLATE_ROSE,
-    val font: AppFont = AppFont.SYSTEM,
+    val font: AppFont = AppFont.SERIF,
     val fontPercent: Int = 100,
-    val corners: CornerStyle = CornerStyle.MEDIUM,
+    val corners: CornerStyle = CornerStyle.SMALL,
     val density: InterfaceDensity = InterfaceDensity.NORMAL,
     val expressiveMotion: Boolean = true
 ) {
     fun normalized() = copy(
         lightPalette = lightPalette.takeUnless { it.dark } ?: AppPalette.SKY,
         darkPalette = darkPalette.takeIf { it.dark } ?: AppPalette.SLATE_ROSE,
+        font = AppFont.SERIF,
+        corners = CornerStyle.SMALL,
+        density = InterfaceDensity.NORMAL,
+        expressiveMotion = true,
         fontPercent = fontPercent.coerceIn(85, 130)
     )
     fun isDark(systemDark: Boolean) = when(mode) {

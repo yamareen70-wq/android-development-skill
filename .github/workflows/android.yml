@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: skill-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   resource-check:
     runs-on: ubuntu-latest
@@ -21,6 +24,9 @@ jobs:
           test -f /tmp/relocated/app/src/main/java/com/example/relocated/MainActivity.kt
           grep -F 'rootProject.name = "Relocated"' /tmp/relocated/settings.gradle.kts
       - run: python3 scripts/generate-project.py /tmp/plain-app --package com.example.plain
+      - run: |
+          test -f /tmp/plain-app/.github/workflows/android.yml
+          python3 /tmp/plain-app/tools/preflight.py
       - run: python3 scripts/generate-project.py /tmp/kit-app --package com.example.kit --with-ui-kit
   build:
     needs: resource-check

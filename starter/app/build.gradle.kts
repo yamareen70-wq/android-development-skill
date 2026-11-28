@@ -55,7 +55,7 @@ dependencies {
 // Mandatory checks; successful checks are incremental, all relevant source and resource inputs are tracked.
 val resourceCheckPython = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
 val resourceCheckSources = rootProject.fileTree(rootProject.projectDir) {
-    include("**/*.kt", "**/*.java", "**/*.xml")
+    include("**/*.kt", "**/*.java", "**/*.xml", "**/*.kts", "**/*.gradle", "**/*.toml")
     exclude("**/build/**", "**/.gradle/**", "**/.git/**", "**/.idea/**")
 }
 fun registerResourceCheck(taskName: String, scriptName: String) = tasks.register<Exec>(taskName) {
@@ -72,4 +72,5 @@ fun registerResourceCheck(taskName: String, scriptName: String) = tasks.register
 }
 val checkUiResources = registerResourceCheck("checkUiResources", "check-ui-resources.py")
 val checkTranslations = registerResourceCheck("checkTranslations", "check-translations.py")
-tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources, checkTranslations) }
+val checkMaterial3 = registerResourceCheck("checkMaterial3", "check-material3.py")
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources, checkTranslations, checkMaterial3) }

@@ -46,6 +46,18 @@ class ThemeSettingsTest {
         assertEquals(AppPalette.SLATE_ROSE, s.darkPalette)
         assertEquals(130, s.fontPercent)
     }
+    @Test fun fixedAppearanceDefaultsAndLegacyValues() {
+        val defaults = ThemeSettings()
+        val legacy = defaults.copy(font=AppFont.MONOSPACE,corners=CornerStyle.LARGE,density=InterfaceDensity.COMFORTABLE,expressiveMotion=false,fontPercent=115).normalized()
+        assertEquals(AppFont.SERIF, defaults.font)
+        assertEquals(CornerStyle.SMALL, defaults.corners)
+        assertEquals(InterfaceDensity.NORMAL, defaults.density)
+        assertEquals(AppFont.SERIF, legacy.font)
+        assertEquals(CornerStyle.SMALL, legacy.corners)
+        assertEquals(InterfaceDensity.NORMAL, legacy.density)
+        assertTrue(legacy.expressiveMotion)
+        assertEquals(115, legacy.fontPercent)
+    }
     @Test fun semanticAndColorRoles() {
         for (p in AppPalette.entries) {
             val resolved = PaletteResourceFixture.palette(p)
@@ -53,6 +65,7 @@ class ThemeSettingsTest {
             val c = resolved.colorScheme(support)
             assertEquals(resolved.background, c.surface)
             assertEquals(resolved.accent, c.primaryContainer)
+            assertTrue(p.name, contrast(bestInk(support,resolved.accent),resolved.accent) >= 4.5f)
             for ((fg,bg) in listOf(c.onSecondary to c.secondary, c.onTertiary to c.tertiary, c.onTertiaryContainer to c.tertiaryContainer, c.onErrorContainer to c.errorContainer)) {
                 assertTrue(p.name, contrast(fg,bg) >= 4.5f)
             }

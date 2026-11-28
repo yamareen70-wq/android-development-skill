@@ -3,7 +3,10 @@ package skill.template
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -15,9 +18,17 @@ fun SkillTheme(settings: ThemeSettings, content: @Composable () -> Unit) {
     val support = paletteSupport()
     val scheme = remember(resolved, support) { resolved.colorScheme(support) }
     val shapes = remember(safe.corners) { appShapes(safe) }
-    val typography = remember(safe.font, safe.fontPercent) { appTypography(safe) }
+    val context = LocalContext.current
+    val language = LocalConfiguration.current.locales[0].language
+    val family = remember(context, language) {
+        if(language == LanguageMode.ARABIC.tag) {
+            val fontId = ArabicTypeface.resourceId(context)
+            if(fontId != 0) FontFamily(Font(fontId)) else FontFamily.SansSerif
+        } else FontFamily.Serif
+    }
+    val typography = remember(family, safe.fontPercent) { appTypography(safe, family) }
     val semantic = remember(scheme, support) { semanticColors(scheme, support) }
-    CompositionLocalProvider(LocalThemeSettings provides safe, LocalSemanticColors provides semantic) {
+    CompositionLocalProvider(LocalThemeSettings provides safe, LocalActivePalette provides palette, LocalSemanticColors provides semantic) {
         MaterialExpressiveTheme(
             colorScheme = scheme,
             shapes = shapes,

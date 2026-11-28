@@ -26,3 +26,5 @@ For new apps use the advanced theme in starter/. For existing apps that need onl
 
 ## Advanced starter mapping
 The starter and standalone themes use the same resource-backed AppPalette mapping. Numeric values live exclusively in colors.xml. Semantic roles are derived from resource seeds and the active scheme. The starter has additional appearance and persistence features. See appearance.md.
+
+The canonical picker uses the resolved LocalActivePalette from SkillTheme, never an independent theme flag. Use each candidate's exact accent for the button background and bestInk for text; 4dp corners and selected indicator. Do not change or rename the existing 12 palette seeds. See appearance.md.

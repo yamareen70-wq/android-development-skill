@@ -6,3 +6,5 @@ Mandatory UI policy: read references/material3-policy.md. Use official Material 
 Mandatory resource rules: follow references/ui-resource-policy.md.
 
 Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).
+
+Mandatory delivery and regression policy: read references/project-delivery.md. Make coherent atomic changes, run generated tools/preflight.py before publishing, verify CI for the exact commit, and never suppress checks. Apply the simplified default appearance in references/appearance.md; domain-specific math or UI capabilities remain opt-in. Do not claim missing binary assets are present.

@@ -23,21 +23,17 @@ class ThemePreferences(context: Context) {
         mode = parse(p[mode], ThemeMode.SYSTEM),
         lightPalette = parse(p[light], AppPalette.SKY),
         darkPalette = parse(p[dark], AppPalette.SLATE_ROSE),
-        font = parse(p[font], AppFont.SYSTEM),
-        fontPercent = p[fontPercent] ?: 100,
-        corners = parse(p[corners], CornerStyle.MEDIUM),
-        density = parse(p[density], InterfaceDensity.NORMAL),
-        expressiveMotion = p[motion] ?: true
+        fontPercent = p[fontPercent] ?: 100
     ).normalized()
     private fun encode(p: MutablePreferences, s: ThemeSettings) {
         p[mode] = s.mode.name
         p[light] = s.lightPalette.name
         p[dark] = s.darkPalette.name
-        p[font] = s.font.name
+        p.remove(font)
         p[fontPercent] = s.fontPercent
-        p[corners] = s.corners.name
-        p[density] = s.density.name
-        p[motion] = s.expressiveMotion
+        p.remove(corners)
+        p.remove(density)
+        p.remove(motion)
     }
     private inline fun <reified T : Enum<T>> parse(value: String?, fallback: T): T =
         enumValues<T>().firstOrNull { it.name == value } ?: fallback

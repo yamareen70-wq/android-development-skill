@@ -10,3 +10,5 @@ Sources:
 - https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
 - https://developer.android.com/studio/releases
 - https://gradle.org/release-checksums/
+
+New generated apps contain a build workflow and `tools/preflight.py`; follow project-delivery.md. Reuse the pinned baseline without an unsolicited version upgrade. New dependency, version catalog entry, module dependency, initialization, source and tests must land together. Report the exact successful run rather than carrying forward previous green status.

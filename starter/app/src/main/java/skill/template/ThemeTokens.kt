@@ -9,6 +9,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 
+val LocalActivePalette = staticCompositionLocalOf { AppPalette.SKY }
 val LocalThemeSettings = staticCompositionLocalOf { ThemeSettings() }
 
 object Spacing {
@@ -23,14 +24,8 @@ fun appShapes(settings: ThemeSettings): Shapes {
     return Shapes(extraSmall = corner(4), small = corner(8), medium = corner(16), large = corner(20), extraLarge = corner(28))
 }
 
-fun appTypography(settings: ThemeSettings): Typography {
+fun appTypography(settings: ThemeSettings, family: FontFamily): Typography {
     val base = Typography()
-    val family = when(settings.font) {
-        AppFont.SYSTEM -> FontFamily.Default
-        AppFont.SANS -> FontFamily.SansSerif
-        AppFont.SERIF -> FontFamily.Serif
-        AppFont.MONOSPACE -> FontFamily.Monospace
-    }
     val scale = settings.normalized().fontPercent / 100f
     fun TextStyle.adjust() = copy(fontFamily = family, fontSize = fontSize * scale, lineHeight = lineHeight * scale)
     return base.copy(
