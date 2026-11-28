@@ -1,4 +1,4 @@
-<resources><string name="app_name">Android App</string><string name="home">Home</string><string name="settings">Settings</string><string name="welcome">Welcome</string><string name="system_theme">System</string><string name="light_theme">Light</string><string name="dark_theme">Dark</string>
+<resources><string name="app_name">Android App</string><string name="home">Home</string><string name="settings">Settings</string><string name="welcome">Welcome</string><string name="system_theme">Auto</string><string name="light_theme">Light</string><string name="dark_theme">Dark</string>
     <string name="appearance">Appearance</string>
     <string name="theme_mode">Theme mode</string>
     <string name="light_palette">Light palette</string>
@@ -41,7 +41,7 @@
     <string name="palette_jade_night">Jade Night</string>
     <string name="palette_forest_night">Forest Night</string>
     <string name="app_language">Language</string>
-    <string name="language_automatic">Automatic (system)</string>
+    <string name="language_automatic">Auto</string>
     <string name="language_arabic">Arabic</string>
     <string name="language_english">English</string>
     <string name="language_save_error">Could not save language. Please try again.</string>

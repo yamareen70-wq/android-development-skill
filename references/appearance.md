@@ -11,3 +11,5 @@ Tests cover defaults, invalid settings normalization, mode selection and contras
 Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).
 
 The palette picker shows only palettes matching the effective theme (forced light, forced dark, or the current system mode in Automatic). Keep the light and dark palette choices independently persisted. Switching themes reveals that theme's saved selection; do not reset the inactive palette. The live preview follows the effective theme. Use the shared ThemeSettings.isDark, palette and availablePalettes methods rather than a separate UI-only theme flag.
+
+Theme mode uses the official Material 3 Expressive connected single-select button group (ConnectedChoiceGroup.kt with ToggleButton and ButtonGroupDefaults). Do not use independent radio rows or legacy segmented buttons for the three theme modes. The same component serves language selection, and labels come from localized resources. See https://developer.android.com/develop/ui/compose/components/button-group.

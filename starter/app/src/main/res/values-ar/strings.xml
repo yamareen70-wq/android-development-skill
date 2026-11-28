@@ -1,4 +1,4 @@
-<resources><string name="app_name">تطبيق أندرويد</string><string name="home">الرئيسية</string><string name="settings">الإعدادات</string><string name="welcome">مرحباً</string><string name="system_theme">النظام</string><string name="light_theme">فاتح</string><string name="dark_theme">داكن</string>
+<resources><string name="app_name">تطبيق أندرويد</string><string name="home">الرئيسية</string><string name="settings">الإعدادات</string><string name="welcome">مرحباً</string><string name="system_theme">تلقائي</string><string name="light_theme">فاتح</string><string name="dark_theme">داكن</string>
     <string name="appearance">المظهر</string>
     <string name="theme_mode">وضع الثيم</string>
     <string name="light_palette">لوحة الألوان الفاتحة</string>
@@ -41,7 +41,7 @@
     <string name="palette_jade_night">يشم ليلي</string>
     <string name="palette_forest_night">غابة ليلية</string>
     <string name="app_language">اللغة</string>
-    <string name="language_automatic">تلقائي (لغة النظام)</string>
+    <string name="language_automatic">تلقائي</string>
     <string name="language_arabic">العربية</string>
     <string name="language_english">الإنجليزية</string>
     <string name="language_save_error">تعذر حفظ اللغة. يرجى المحاولة مجدداً.</string>

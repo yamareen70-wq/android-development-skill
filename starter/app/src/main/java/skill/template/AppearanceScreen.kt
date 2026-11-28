@@ -33,7 +33,16 @@ fun AppearanceScreen(settings: ThemeSettings, update: ((ThemeSettings) -> ThemeS
                 TextButton(onClick = retry) { Text(stringResource(R.string.retry)) }
             }
         }
-        ChoiceSection(stringResource(R.string.theme_mode), listOf(ThemeMode.SYSTEM to stringResource(R.string.system_theme), ThemeMode.LIGHT to stringResource(R.string.light_theme), ThemeMode.DARK to stringResource(R.string.dark_theme)), settings.mode) { choice -> update { it.copy(mode = choice) } }
+        Text(stringResource(R.string.theme_mode), style = MaterialTheme.typography.titleMedium)
+        ConnectedChoiceGroup(
+            choices = listOf(
+                ThemeMode.SYSTEM to stringResource(R.string.system_theme),
+                ThemeMode.LIGHT to stringResource(R.string.light_theme),
+                ThemeMode.DARK to stringResource(R.string.dark_theme)
+            ),
+            selected = settings.mode,
+            onSelect = { choice -> update { it.copy(mode = choice) } }
+        )
         PaletteSection(
             title = stringResource(if (activeDark) R.string.dark_palette else R.string.light_palette),
             palettes = activePalettes,

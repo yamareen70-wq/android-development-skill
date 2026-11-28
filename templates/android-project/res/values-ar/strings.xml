@@ -1,5 +1,5 @@
 <resources><string name="app_name">تطبيق أندرويد</string><string name="app_language">اللغة</string>
-<string name="language_automatic">تلقائي (لغة النظام)</string>
+<string name="language_automatic">تلقائي</string>
 <string name="language_arabic">العربية</string>
 <string name="language_english">الإنجليزية</string>
 <string name="language_save_error">تعذر حفظ اللغة. يرجى المحاولة مجدداً.</string>

@@ -1,5 +1,5 @@
 <resources><string name="app_name">Android App</string><string name="app_language">Language</string>
-<string name="language_automatic">Automatic (system)</string>
+<string name="language_automatic">Auto</string>
 <string name="language_arabic">Arabic</string>
 <string name="language_english">English</string>
 <string name="language_save_error">Could not save language. Please try again.</string>

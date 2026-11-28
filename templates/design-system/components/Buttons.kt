@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.vector.ImageVector
+import skill.template.ConnectedChoiceGroup
 
 enum class ButtonKind { FILLED, OUTLINED, TONAL, ELEVATED, TEXT, DESTRUCTIVE }
 
@@ -42,14 +43,13 @@ enum class ButtonKind { FILLED, OUTLINED, TONAL, ELEVATED, TEXT, DESTRUCTIVE }
     if(label == null) FloatingActionButton(onClick = onClick, containerColor = c.primaryContainer, contentColor = c.onPrimaryContainer) { Icon(icon, description) }
     else ExtendedFloatingActionButton(onClick = onClick, text = { Text(label) }, icon = { Icon(icon, null) }, containerColor = c.primaryContainer, contentColor = c.onPrimaryContainer)
 }
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable fun AppButtonGroup(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    if (labels.isEmpty()) return
-    SingleChoiceSegmentedButtonRow(modifier) {
-        labels.forEachIndexed { index, label ->
-            SegmentedButton(selected = selected == index, onClick = { onSelect(index) }, shape = SegmentedButtonDefaults.itemShape(index, labels.size)) { Text(label) }
-        }
-    }
+    ConnectedChoiceGroup(
+        choices = labels.mapIndexed { index, label -> index to label },
+        selected = selected,
+        onSelect = onSelect,
+        modifier = modifier
+    )
 }
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable fun AppSplitButton(label: String, menuLabel: String, menuIcon: ImageVector, onClick: () -> Unit, onMenu: () -> Unit) {
