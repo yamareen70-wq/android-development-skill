@@ -17,3 +17,6 @@ All app-owned standard UI uses official Compose Material 3 components. See [poli
 
 ## Appearance system
 See [appearance system](references/appearance.md). The starter includes centralized, persistent appearance preferences and bilingual Material 3 settings.
+
+## Stable toolchain
+The default template pins all build versions in [gradle/libs.versions.toml](starter/gradle/libs.versions.toml) and includes the official Gradle Wrapper for Windows and Unix. See [toolchain and verification policy](references/build-toolchain.md). Build status must be confirmed in Actions.

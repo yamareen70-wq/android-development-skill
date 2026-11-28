@@ -32,3 +32,6 @@ For new UI work, consult templates/design-system/README.md and reuse relevant Ap
 - Tests: unit, integration, Compose UI and migration tests according to risk.
 ## Resources
 templates/ contains independent, opt-in components for general application development. See references/capabilities.md for selection rules. See README.md for installation and generator commands.
+
+## Stable build baseline
+For new projects use the pinned version catalog and wrapper under starter/. Read references/build-toolchain.md. Keep Gradle/AGP/Kotlin/SDK/Compose versions compatible; do not introduce preview or dynamic dependencies. Validate the actual generated app before delivery.

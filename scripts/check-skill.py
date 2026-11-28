@@ -5,6 +5,7 @@ required=["references/color-system.md","templates/design-system/SkillTheme.kt","
 required += ["templates/design-system/README.md"] + ["templates/design-system/components/"+name+".kt" for name in ("UiTokens","Buttons","Inputs","Containers","Navigation","Feedback","Screens")]
 required += ["references/material3-policy.md", "scripts/check-material3.py"]
 required += ["starter/app/src/main/java/skill/template/"+name+".kt" for name in ("AppPalette","ThemeSettings","ThemePreferences","ThemeTokens","SemanticColors","SystemBars","AppearanceScreen")] + ["starter/app/src/test/java/skill/template/ThemeSettingsTest.kt", "references/appearance.md"]
+required += ["references/build-toolchain.md", "starter/gradle/libs.versions.toml", "starter/gradlew", "starter/gradlew.bat", "starter/gradle/wrapper/gradle-wrapper.jar", "starter/gradle/wrapper/gradle-wrapper.properties"]
 missing=[p for p in required if not (root/p).is_file()]
 if missing: raise SystemExit("Missing: "+", ".join(missing))
 assert not list((root/"starter").rglob("MathEngine.kt"))
