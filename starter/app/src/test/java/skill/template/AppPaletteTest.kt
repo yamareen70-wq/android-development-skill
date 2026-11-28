@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class SaiPaletteTest {
+class AppPaletteTest {
     private fun contrast(a: Color, b: Color): Float {
         val x = a.luminance()
         val y = b.luminance()
@@ -14,8 +14,8 @@ class SaiPaletteTest {
     }
 
     @Test fun defaultSourceColors() {
-        val light = SaiPalette.SAI.colorScheme()
-        val dark = SaiPalette.RUBY.colorScheme()
+        val light = AppPalette.SKY.colorScheme()
+        val dark = AppPalette.SLATE_ROSE.colorScheme()
         assertEquals(Color(0xFFFFFFFF), light.background)
         assertEquals(Color(0xFF639EFF), light.primaryContainer)
         assertEquals(Color(0xFF343944), dark.background)
@@ -23,7 +23,7 @@ class SaiPaletteTest {
     }
 
     @Test fun paletteContrast() {
-        for (palette in SaiPalette.entries) {
+        for (palette in AppPalette.entries) {
             val s = palette.colorScheme()
             assertTrue(palette.name, contrast(s.onSurface, s.surface) >= 4.5f)
             assertTrue(palette.name, contrast(s.primary, s.surface) >= 4.5f)

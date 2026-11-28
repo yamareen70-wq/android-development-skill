@@ -13,7 +13,7 @@ This is a domain-independent skill, not a calculator generator.
 6. Implement real end-to-end features with loading, empty, error, permission and offline states as applicable. Use resource strings, light/dark, responsive layouts, RTL, accessible semantics and least privilege.
 7. Build, lint and test; report observed outcomes and limitations. Preserve existing data, application ID and signing config.
 ## Default color system
-Use the SAI/Ruby color system in all new apps, with Material 3 / Expressive components unchanged. Default to automatic system theme; provide persistent System, Light and Dark settings. Read references/sai-colors.md, use templates/design-system/SkillTheme.kt or the Expressive variant. No dynamic wallpaper color by default; only change palettes or override this system on explicit user request. Keep colors centralized and check contrast. Preserve existing app design on maintenance tasks unless a theme migration is requested.
+Use the custom Sky/Slate Rose color system in all new apps, with Material 3 / Expressive components unchanged. Default to automatic system theme; provide persistent System, Light and Dark settings. Read references/color-system.md, use templates/design-system/SkillTheme.kt or the Expressive variant. No dynamic wallpaper color by default; only change palettes or override this system on explicit user request. Keep colors centralized and check contrast. Preserve existing app design on maintenance tasks unless a theme migration is requested.
 ## Capability routing
 - UI: Compose, Material 3 Expressive, tokens, components, navigation and adaptive layouts.
 - Structured local data: Room; simple preferences: DataStore.

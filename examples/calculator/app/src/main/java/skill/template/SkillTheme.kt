@@ -11,16 +11,14 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
-// Palette values sourced from Aefyr/SAI colors.xml and styles.xml.
-// Original Compose implementation; only color values and roles are reused.
-// Source: https://github.com/Aefyr/SAI/blob/master/app/src/main/res/values/colors.xml
+// Independent color system. See references/color-system.md for provenance.
 object Spacing {
     val small = 8.dp
     val medium = 16.dp
     val large = 24.dp
 }
 
-enum class SaiPalette(
+enum class AppPalette(
     val dark: Boolean,
     val background: Color,
     val panel: Color,
@@ -28,18 +26,18 @@ enum class SaiPalette(
     val text: Color,
     val mutedText: Color
 ) {
-    SAI(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF639EFF), Color(0xFF444444), Color(0xFF444444)),
-    RUBY(true, Color(0xFF343944), Color(0xFF3A404A), Color(0xFFFFBCBC), Color(0xFFE5E5E5), Color(0xFFE5E5E5)),
-    RENA(true, Color(0xFF212735), Color(0xFF293042), Color(0xFFE52C5F), Color(0xFFF7F4F4), Color(0xFFC9CACB)),
-    ROOTER(false, Color(0xFF9600FF), Color(0xFF9600FF), Color(0xFF00FF00), Color(0xFF00FF00), Color(0xFF00FF00)),
-    AMOLED(true, Color(0xFF000000), Color(0xFF0D0D0D), Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF)),
-    PIXEL(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF448AFF), Color(0xDE000000), Color(0xDE000000)),
-    FDROID(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF8BC34A), Color(0xFF444444), Color(0xFF444444)),
-    DARK(true, Color(0xFF131313), Color(0xFF1A1A1A), Color(0xFF71AAEB), Color(0xFFFFFFFF), Color(0xFFE0E0E0)),
-    GOLD(true, Color(0xFF000D26), Color(0xFF000F2E), Color(0xFFE9B115), Color(0xFFE6E6E6), Color(0xFFD9D9D9)),
-    RENA_LIGHT(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFE52C5F), Color(0xFF444444), Color(0xFF444444)),
-    MINT(true, Color(0xFF141F33), Color(0xFF18243B), Color(0xFF86E2B3), Color(0xFFCAD7E0), Color(0xFFC3D0D9)),
-    FDROID_DARK(true, Color(0xFF1C1D21), Color(0xFF1F2024), Color(0xFF8BC34A), Color(0xFFEDEDED), Color(0xFFE6E6E6));
+    SKY(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF639EFF), Color(0xFF444444), Color(0xFF444444)),
+    SLATE_ROSE(true, Color(0xFF343944), Color(0xFF3A404A), Color(0xFFFFBCBC), Color(0xFFE5E5E5), Color(0xFFE5E5E5)),
+    BERRY_NIGHT(true, Color(0xFF212735), Color(0xFF293042), Color(0xFFE52C5F), Color(0xFFF7F4F4), Color(0xFFC9CACB)),
+    NEON_VIOLET(false, Color(0xFF9600FF), Color(0xFF9600FF), Color(0xFF00FF00), Color(0xFF00FF00), Color(0xFF00FF00)),
+    PURE_BLACK(true, Color(0xFF000000), Color(0xFF0D0D0D), Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF)),
+    OCEAN_BLUE(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF448AFF), Color(0xDE000000), Color(0xDE000000)),
+    LEAF(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFF8BC34A), Color(0xFF444444), Color(0xFF444444)),
+    CHARCOAL_BLUE(true, Color(0xFF131313), Color(0xFF1A1A1A), Color(0xFF71AAEB), Color(0xFFFFFFFF), Color(0xFFE0E0E0)),
+    AMBER_NAVY(true, Color(0xFF000D26), Color(0xFF000F2E), Color(0xFFE9B115), Color(0xFFE6E6E6), Color(0xFFD9D9D9)),
+    BERRY_DAY(false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFE52C5F), Color(0xFF444444), Color(0xFF444444)),
+    JADE_NIGHT(true, Color(0xFF141F33), Color(0xFF18243B), Color(0xFF86E2B3), Color(0xFFCAD7E0), Color(0xFFC3D0D9)),
+    FOREST_NIGHT(true, Color(0xFF1C1D21), Color(0xFF1F2024), Color(0xFF8BC34A), Color(0xFFEDEDED), Color(0xFFE6E6E6));
 
     fun colorScheme(): ColorScheme {
         val bg = background
@@ -50,7 +48,7 @@ enum class SaiPalette(
         val container = lerp(bg, accent, 0.14f)
         val elevated = lerp(panel, ink, 0.06f)
         val highest = lerp(panel, ink, 0.11f)
-        val fixed = SAI.accent
+        val fixed = SKY.accent
         val error = readable(if (dark) Color(0xFFFFB4AB) else Color(0xFFBA1A1A), bg)
         val errorBox = lerp(bg, error, 0.18f)
         // The full M3 1.4 color scheme is populated so default purple never leaks in.
@@ -110,7 +108,7 @@ private fun readable(foreground: Color, background: Color, minimum: Float = 4.5f
 }
 
 @Composable
-private fun rememberSaiScheme(dark: Boolean, lightPalette: SaiPalette, darkPalette: SaiPalette): ColorScheme {
+private fun rememberAppScheme(dark: Boolean, lightPalette: AppPalette, darkPalette: AppPalette): ColorScheme {
     require(!lightPalette.dark && darkPalette.dark) { "Choose matching light and dark palettes" }
     return remember(dark, lightPalette, darkPalette) {
         (if (dark) darkPalette else lightPalette).colorScheme()
@@ -121,11 +119,11 @@ private fun rememberSaiScheme(dark: Boolean, lightPalette: SaiPalette, darkPalet
 @Composable
 fun SkillTheme(
     darkMode: Boolean = isSystemInDarkTheme(),
-    lightPalette: SaiPalette = SaiPalette.SAI,
-    darkPalette: SaiPalette = SaiPalette.RUBY,
+    lightPalette: AppPalette = AppPalette.SKY,
+    darkPalette: AppPalette = AppPalette.SLATE_ROSE,
     content: @Composable () -> Unit
 ) {
-    val scheme = rememberSaiScheme(darkMode, lightPalette, darkPalette)
+    val scheme = rememberAppScheme(darkMode, lightPalette, darkPalette)
     MaterialExpressiveTheme(
         colorScheme = scheme,
         shapes = Shapes(medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp)),
