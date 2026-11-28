@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.navigation.compose.*
 
 class MainActivity : ComponentActivity() {
@@ -29,7 +31,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var languageError by remember { mutableStateOf(false) }
-            val language = AppLanguage.current(this)
+            var language by remember { mutableStateOf(AppLanguage.current(this)) }
+            DisposableEffect(Unit) {
+                val observer = LifecycleEventObserver { _, event ->
+                    if (event == Lifecycle.Event.ON_RESUME) language = AppLanguage.current(this@MainActivity)
+                }
+                lifecycle.addObserver(observer)
+                onDispose { lifecycle.removeObserver(observer) }
+            }
             val settings by vm.settings.collectAsStateWithLifecycle()
             val error by vm.storageError.collectAsStateWithLifecycle()
             settings?.let { state ->
@@ -37,6 +46,7 @@ class MainActivity : ComponentActivity() {
                     ApplyThemeSystemBars(MaterialTheme.colorScheme.surfaceContainer)
                     App(vm, state, error, language, languageError) { mode ->
                         languageError = !AppLanguage.select(this, mode)
+                        if (!languageError) language = mode
                     }
                 }
             }
