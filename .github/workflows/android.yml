@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ui-kit: [plain, kit]
+        ui-kit: [plain, kit, optional]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -52,8 +52,8 @@ jobs:
           extra=()
           if [[ "${{ matrix.ui-kit }}" == kit ]]; then extra+=(--with-ui-kit); fi
           python3 scripts/generate-project.py /tmp/generated-app --package com.example.generated "${extra[@]}"
-      - name: Include optional math and canvas only in isolated kit validation
-        if: matrix.ui-kit == 'kit'
+      - name: Include optional math and canvas only in isolated optional validation
+        if: matrix.ui-kit == 'optional'
         run: |
           dest=/tmp/generated-app/app/src/main/java/com/example/generated
           testdest=/tmp/generated-app/app/src/test/java/com/example/generated

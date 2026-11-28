@@ -33,7 +33,7 @@ def inspect(root):
             for m in RAW_COLOR.finditer(code):
                 # A JVM test may convert an actual XML resource value into a Color.
                 # It is never a literal or a production exception.
-                if is_test and m.group().strip() == "Color(" and re.match(r"raw\.toLong\(16\)\)", code[m.end():]):
+                if is_test and p.name == "PaletteResourceFixture.kt" and "/src/test/java/" in ("/" + rel.as_posix()) and m.group().strip() == "Color(" and re.match(r"raw\.toLong\(16\)\)", code[m.end():]) and "values.getValue(names.getValue(id))" in source and "palette.resource.file" in source:
                     continue
                 add(p, code.count("\n", 0, m.start())+1, "Raw color in Kotlin/Java; define values only in XML color resources")
             if not is_test and UI.search(code):

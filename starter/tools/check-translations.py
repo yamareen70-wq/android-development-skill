@@ -30,8 +30,27 @@ def signature(value):
             index += 1
     return result
 
+def technical_valid(category, line, literal):
+    value = literal[1:-1]
+    if category == "storage-key":
+        return bool(re.fullmatch(r"[a-z][a-z0-9_.-]*", value) and re.search(r"preferencesDataStore|PreferencesKey|SharedPreferencesMigration|\b(?:STORE|KEY)\s*=", line))
+    if category == "locale-tag":
+        return bool(re.fullmatch(r"(?:[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)?", value) or literal == "'-'")
+    if category == "route-id":
+        return bool(re.search(r"\bconst\s+val\s+[A-Z][A-Z0-9_]*\s*=", line) and re.fullmatch(r"[a-z][a-z0-9_./{}-]*", value))
+    if category == "sql":
+        return bool(re.search(r"@(?:Query|Entity|DatabaseView)\s*\(", line))
+    if category == "math-syntax":
+        return bool(re.fullmatch(r"(?:[0-9.]+|[a-z]{1,5}|[+\-*/^()])", value) and re.search(r"take\(|BigDecimal\(|name\s*==|->|s\[i\]", line))
+    if category == "diagnostic":
+        return bool(re.search(r"\b(?:require|check|error|throw|Log\.[a-z]+)\b", line))
+    if category in {"protocol-id", "file-format"}:
+        return bool(re.fullmatch(r"[A-Za-z0-9_.:/+-]+", value))
+    return False
+
 def inspect(root):
     errors, groups, source_refs, xml_refs = [], {}, [], []
+    technical_names, enum_names, ui_sources = set(), set(), []
     def add(p, line, msg):
         errors.append(f"{p.relative_to(root)}:{line}: {msg}")
     def files():
@@ -46,6 +65,8 @@ def inspect(root):
             def mask(m): return "".join("\n" if ch == "\n" else " " for ch in m.group())
             code = TOKEN.sub(mask, s)
             ui = bool(UI.search(code))
+            enum_names.update(re.findall(r"\benum\s+class\s+(\w+)", code))
+            if ui: ui_sources.append((p,code))
             lines = s.splitlines()
             for m in TOKEN.finditer(s):
                 literal = m.group()
@@ -54,11 +75,16 @@ def inspect(root):
                 ln = s.count("\n", 0, m.start()) + 1
                 if ui:
                     add(p, ln, "Literal in UI source; use a localized resource or genuine runtime value")
-                elif not TECH.search(lines[ln-1]):
-                    add(p, ln, "Unclassified source literal; move display text to resources; classify only real technical data")
+                else:
+                    category = TECH.search(lines[ln-1])
+                    if not category or not technical_valid(category[1], lines[ln-1], literal):
+                        add(p, ln, "Invalid or unclassified technical literal; move display text to resources")
+                    elif category[1] in {"route-id","storage-key","protocol-id","file-format"}:
+                        declaration = re.search(r"\b(?:const\s+)?val\s+(\w+)\s*(?::[^=]+)?=", lines[ln-1])
+                        if declaration: technical_names.add(declaration[1])
             if ui:
-                for m in re.finditer(r'\.\s*(?:localizedMessage|message|name)\b', code):
-                    add(p, code.count("\n", 0, m.start())+1, "Do not display exception messages or enum names; map to localized resources")
+                for m in re.finditer(r'\.\s*(?:localizedMessage|message)\b', code):
+                    add(p, code.count("\n", 0, m.start())+1, "Do not display exception messages; map to localized resources")
             for m in REF.finditer(code):
                 source_refs.append((p, code.count("\n",0,m.start())+1, ("string-array" if m[1]=="array" else m[1],m[2])))
         elif p.suffix == ".xml" and ("res" in rel.parts or p.name == "AndroidManifest.xml"):
@@ -107,6 +133,29 @@ def inspect(root):
                 if not vals or any(not v for v in vals.values()):
                     add(p,1,f"Empty localized value: {name}")
                 store[key] = (p,vals)
+    for p, code in ui_sources:
+        # Conservative direct/one-hop checks, not full Kotlin/Java data-flow analysis.
+        enum_vars = set()
+        if enum_names:
+            enum_types = "|".join(re.escape(n) for n in sorted(enum_names))
+            enum_vars.update(re.findall(r"\b(\w+)\s*:\s*(?:" + enum_types + r")\b", code))
+            enum_vars.update(re.findall(r"\bval\s+(\w+)\s*=\s*(?:" + enum_types + r")\.", code))
+        aliases = set(technical_names)
+        for match in re.finditer(r"\bval\s+(\w+)\s*=\s*((?:\w+\.)*\w+)\s*(?:\n|;|$)", code):
+            if match[2].split(".")[-1] in technical_names:
+                aliases.add(match[1])
+        for match in VISIBLE.finditer(code):
+            # Restrict to first expression in the same line; avoid unrelated navigation code.
+            tail = code[match.end():].split("\n", 1)[0]
+            expression = re.match(r"\s*(?:text\s*=\s*)?((?:\w+\.)*\w+)", tail)
+            if not expression:
+                continue
+            expr = expression[1]
+            parts = expr.split(".")
+            if parts[-1] in aliases and not tail.lstrip().startswith("stringResource"):
+                add(p, code.count("\n",0,match.start())+1,"Technical identifier used as display text")
+            if parts[-1] == "name" and (parts[0] in enum_names or parts[0] in enum_vars):
+                add(p, code.count("\n",0,match.start())+1,"Enum name used as display text; map to localized resources")
     for base, langs in groups.items():
         en, ar = langs.get("values",{}), langs.get("values-ar",{})
         for k in sorted(set(en)^set(ar)):
@@ -150,6 +199,14 @@ def self_test():
         assert inspect(root)
         tech.write_text('const val HOME = "home" // technical-literal: route-id',encoding="utf-8")
         assert not inspect(root)
+        tech.write_text('const val HOME = "Welcome to the app" // technical-literal: route-id',encoding="utf-8")
+        assert inspect(root)
+        tech.write_text('const val HOME = "home" // technical-literal: route-id',encoding="utf-8")
+        ui.write_text('@Composable fun Screen() { Text(Routes.HOME) }',encoding="utf-8")
+        assert inspect(root)
+        ui.write_text('@Composable fun Screen(file: File) { Text(file.name) }',encoding="utf-8")
+        assert not inspect(root)
+        ui.write_text('@Composable fun Screen() { Text(stringResource(R.string.home)) }',encoding="utf-8")
         for lang, value in [("values","Home %1$d"),("values-ar","الرئيسية %1$s")]:
             folder=root/"res"/lang; folder.mkdir(parents=True)
             (folder/"strings.xml").write_text(f'<resources><string name="home">{value}</string></resources>',encoding="utf-8")

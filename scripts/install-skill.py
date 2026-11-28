@@ -10,7 +10,7 @@ agent_dir = ".agents" if a.agent == "codex" else ".claude"
 dest=(Path.home() if a.user else a.project)/agent_dir/"skills/android-development"
 if dest.exists(): p.error("Skill already exists; back it up before replacing")
 dest.mkdir(parents=True)
-for name in ("SKILL.md","AGENTS.md","README.md","references","templates","starter","scripts","tests"):
+for name in ("SKILL.md","AGENTS.md","README.md","THIRD_PARTY_NOTICES.md","LICENSES","references","templates","starter","scripts","tests"):
     src=root/name
     if src.is_dir(): shutil.copytree(src,dest/name,ignore=shutil.ignore_patterns("build",".gradle","local.properties",".idea"))
     else: shutil.copy2(src,dest/name)

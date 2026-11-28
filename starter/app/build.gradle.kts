@@ -52,15 +52,24 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-// Python 3 is required; fail closed before any app build.
-val checkUiResources by tasks.registering(Exec::class) {
-    val python = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
-    commandLine(python.get(), rootProject.file("tools/check-ui-resources.py").absolutePath, rootProject.projectDir.absolutePath)
+// Mandatory checks; successful checks are incremental, all relevant source and resource inputs are tracked.
+val resourceCheckPython = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
+val resourceCheckSources = rootProject.fileTree(rootProject.projectDir) {
+    include("**/*.kt", "**/*.java", "**/*.xml")
+    exclude("**/build/**", "**/.gradle/**", "**/.git/**", "**/.idea/**")
 }
-tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources) }
-
-val checkTranslations by tasks.registering(Exec::class) {
-    val python = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
-    commandLine(python.get(), rootProject.file("tools/check-translations.py").absolutePath, rootProject.projectDir.absolutePath)
+fun registerResourceCheck(taskName: String, scriptName: String) = tasks.register<Exec>(taskName) {
+    val script = rootProject.file("tools/$scriptName")
+    val stamp = layout.buildDirectory.file("verification/$taskName.ok")
+    inputs.file(script)
+    inputs.files(resourceCheckSources).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property("pythonInterpreter", resourceCheckPython)
+    outputs.file(stamp)
+    commandLine(resourceCheckPython.get(), script.absolutePath, rootProject.projectDir.absolutePath)
+    doLast {
+        stamp.get().asFile.apply { parentFile.mkdirs(); writeText("passed") }
+    }
 }
-tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkTranslations) }
+val checkUiResources = registerResourceCheck("checkUiResources", "check-ui-resources.py")
+val checkTranslations = registerResourceCheck("checkTranslations", "check-translations.py")
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources, checkTranslations) }

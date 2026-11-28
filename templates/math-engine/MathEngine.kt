@@ -17,7 +17,7 @@ object MathEngine {
         var i = 0
         fun skip() { while (i < s.length && s[i].isWhitespace()) i++ }
         fun take(c: Char): Boolean { skip(); if (i < s.length && s[i] == c) { i++; return true }; return false }
-        fun guard(d: Int) { require(d <= 64) { "Expression too deep" } } // technical-literal: diagnostic
+        fun guard(d: Int) { if (d > 64) throw MathFailure(MathError.LIMIT) }
         fun expr(d: Int): BigDecimal {
             guard(d)
             var v = term(d)
@@ -62,9 +62,9 @@ object MathEngine {
                 if (name == "abs") return x.abs(mc) // technical-literal: math-syntax
                 if (name == "sqrt") return x.sqrtCompat(mc) // technical-literal: math-syntax
                 val n = x.toDouble()
-                val reduced = if (degrees) x.remainder(BigDecimal.valueOf(360)).toDouble() else n
-                val angle = if (degrees) Math.toRadians(reduced) else reduced
-                val quadrant = if (degrees && reduced % 90.0 == 0.0) ((reduced / 90).toInt() % 4 + 4) % 4 else null
+                val reduced = if (degrees) x.remainder(BigDecimal.valueOf(360)) else null
+                val angle = if (reduced != null) Math.toRadians(reduced.toDouble()) else n
+                val quadrant = if (reduced != null && reduced.remainder(BigDecimal.valueOf(90)).signum() == 0) ((reduced.divideToIntegralValue(BigDecimal.valueOf(90)).toInt() % 4) + 4) % 4 else null
                 val y = when(name) {
                     "sin" -> when(quadrant) { 0, 2 -> 0.0; 1 -> 1.0; 3 -> -1.0; else -> sin(angle) } // technical-literal: math-syntax
                     "cos" -> when(quadrant) { 1, 3 -> 0.0; 0 -> 1.0; 2 -> -1.0; else -> cos(angle) } // technical-literal: math-syntax

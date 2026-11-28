@@ -24,3 +24,6 @@ The default template pins all build versions in [gradle/libs.versions.toml](star
 Mandatory resource rules: follow references/ui-resource-policy.md.
 
 Mandatory localization: follow references/localization.md (Automatic, Arabic, English; no hardcoded display text).
+
+## Third-party notices
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A repository-wide license is pending owner selection.
