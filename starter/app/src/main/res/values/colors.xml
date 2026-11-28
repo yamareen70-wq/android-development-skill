@@ -1,0 +1,4 @@
+<resources>
+    <color name="window_background">#FFFFFF</color>
+    <color name="vector_mask">#FF000000</color>
+</resources>

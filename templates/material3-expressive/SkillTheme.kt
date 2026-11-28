@@ -109,7 +109,7 @@ private fun readable(foreground: Color, background: Color, minimum: Float = 4.5f
 
 @Composable
 private fun rememberAppScheme(dark: Boolean, lightPalette: AppPalette, darkPalette: AppPalette): ColorScheme {
-    require(!lightPalette.dark && darkPalette.dark) { "Choose matching light and dark palettes" }
+    require(!lightPalette.dark && darkPalette.dark)
     return remember(dark, lightPalette, darkPalette) {
         (if (dark) darkPalette else lightPalette).colorScheme()
     }

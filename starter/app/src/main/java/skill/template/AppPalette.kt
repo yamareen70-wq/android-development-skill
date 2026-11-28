@@ -101,3 +101,11 @@ internal fun readable(foreground: Color, background: Color, minimum: Float = 4.5
     return target
 }
 
+
+// Central semantic seeds, never consumed directly by app-owned controls.
+internal object SemanticSeeds {
+    val success = Color(0xFF25834D)
+    val warning = Color(0xFFC37B12)
+    val info = Color(0xFF397CBF)
+}
+internal fun prefersDarkSystemIcons(surface: Color): Boolean = bestInk(surface) == Color.Black

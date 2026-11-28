@@ -1,10 +1,10 @@
 <resources>
     <style name="AppWindowTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@color/window_background</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="AppLaunchTheme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#FFFFFF</item>
+        <item name="windowSplashScreenBackground">@color/window_background</item>
         <item name="postSplashScreenTheme">@style/AppWindowTheme</item>
     </style>
 </resources>

@@ -13,6 +13,6 @@ fun semanticColors(scheme: ColorScheme): SemanticColors {
         val container = lerp(scheme.surface, seed, .14f)
         return SemanticColor(readable(seed, scheme.surface), container, readable(seed, container))
     }
-    return SemanticColors(role(Color(0xFF25834D)), role(Color(0xFFC37B12)), role(Color(0xFF397CBF)))
+    return SemanticColors(role(SemanticSeeds.success), role(SemanticSeeds.warning), role(SemanticSeeds.info))
 }
 val LocalSemanticColors = staticCompositionLocalOf<SemanticColors> { error("Use SkillTheme") }

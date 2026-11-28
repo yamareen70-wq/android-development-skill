@@ -11,8 +11,8 @@ import androidx.core.view.WindowCompat
     val statusSurface = MaterialTheme.colorScheme.surface
     SideEffect {
         WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = bestInk(statusSurface) == Color.Black
-            isAppearanceLightNavigationBars = bestInk(navigationSurface) == Color.Black
+            isAppearanceLightStatusBars = prefersDarkSystemIcons(statusSurface)
+            isAppearanceLightNavigationBars = prefersDarkSystemIcons(navigationSurface)
         }
     }
 }

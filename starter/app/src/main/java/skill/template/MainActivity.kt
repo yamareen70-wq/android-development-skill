@@ -39,21 +39,21 @@ class MainActivity : ComponentActivity() {
     val entry by nav.currentBackStackEntryAsState()
     Scaffold(bottomBar = {
         NavigationBar {
-            listOf(Triple("home", R.string.home, R.drawable.ic_home), Triple("settings", R.string.settings, R.drawable.ic_settings)).forEach { (route, label, icon) ->
+            listOf(Triple(Routes.HOME, R.string.home, R.drawable.ic_home), Triple(Routes.SETTINGS, R.string.settings, R.drawable.ic_settings)).forEach { (route, label, icon) ->
                 NavigationBarItem(selected = entry?.destination?.route == route,
-                    onClick = { nav.navigate(route) { popUpTo("home") { saveState = true }; launchSingleTop = true; restoreState = true } },
+                    onClick = { nav.navigate(route) { popUpTo(Routes.HOME) { saveState = true }; launchSingleTop = true; restoreState = true } },
                     icon = { Icon(painterResource(icon), contentDescription = null) }, label = { Text(stringResource(label)) })
             }
         }
     }) { padding ->
-        NavHost(nav, "home", Modifier.padding(padding)) {
-            composable("home") {
+        NavHost(nav, Routes.HOME, Modifier.padding(padding)) {
+            composable(Routes.HOME) {
                 Column(Modifier.fillMaxSize().padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
                     Text(stringResource(R.string.welcome))
                 }
             }
-            composable("settings") { AppearanceScreen(settings, vm::update, vm::reset, error, vm::retryStorage) }
+            composable(Routes.SETTINGS) { AppearanceScreen(settings, vm::update, vm::reset, error, vm::retryStorage) }
         }
     }
 }
