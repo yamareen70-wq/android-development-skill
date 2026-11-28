@@ -14,3 +14,6 @@ Use this skill when creating or modifying native Android apps. Inspect the exist
 7. Deliver complete changed files, paths, dependency changes and build instructions. Do not silently change app ID, signing configuration or database schema.
 ## Defaults
 Native Android only unless asked otherwise. Support light/dark and Arabic/English RTL when relevant. Use Room, DataStore, BigDecimal, Math Engine and Canvas only when the application needs them, not as mandatory dependencies for every app.
+
+## Source templates
+Read templates/README.md, select relevant source templates, adapt package names and verify dependencies. Do not copy every template indiscriminately. Read examples/calculator.md for integration and tests/README.md for testing. Source templates are not a standalone build. Run python scripts/check-skill.py to check required files.

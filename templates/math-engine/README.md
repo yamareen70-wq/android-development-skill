@@ -1,0 +1,1 @@
+Supports decimal literals, unary signs, parentheses, + - * / with standard precedence and DECIMAL128 rounding. Errors throw IllegalArgumentException or ArithmeticException; map to localized UI messages. No exponentiation, scientific notation, implicit multiplication or trigonometry yet. Run large calculations off the UI thread. Copy MathEngine.kt and corresponding tests together.

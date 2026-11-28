@@ -1,0 +1,2 @@
+# Material 3 Expressive
+Verify the selected androidx.compose.material3 version exposes MaterialExpressiveTheme and the expressive components needed. Opt in to experimental APIs only at the smallest scope. Use expressive motion and shapes purposefully, preserve accessibility and reduced-motion preferences. The portable SkillTheme uses stable MaterialTheme as a fallback. Do not claim fallback components are Expressive-specific. Official reference: https://developer.android.com/develop/ui/compose/designsystems/material3
