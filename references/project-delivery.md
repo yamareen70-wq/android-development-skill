@@ -1,5 +1,8 @@
 # Project delivery and regression prevention
 
+## Explicit user constraints
+User instructions override these default gates. If the user forbids a tool or command (for example, "never run Gradle" or "do not build the app"), never invoke it or an equivalent, even for verification. Use the static guards and existing CI evidence that are available, state plainly which steps were not run, and never claim a build, test or lint result that was not observed. Ask before substituting any command that could be considered the forbidden action.
+
 ## Mandatory workflow
 - Inspect repository head and current requirements; read the chosen reference files. Record the acceptance criteria and a visual layout/key map before implementation. Preserve prior preferences unless the user explicitly replaces them; last explicit choice wins.
 - Treat source, both locale resources, drawables, dependencies, manifest, tests and documentation as one atomic change. Build a complete tree first; never publish temporary source-only or resource-only commits to the default branch. Prefer a feature branch when local compilation is unavailable; run CI on it before merging. Use a checked expected parent SHA when updating refs. No force push.
@@ -12,7 +15,7 @@
 - Record each regression in a test where feasible. Confirm old preferences remain normalized, saved selections persist independently, and actual theme provider and picker share one resolved palette.
 
 ## Case lessons (generalized)
-Resource references were missing in intermediate commits; new LaTeX imports preceded Gradle wiring; Compose DSL receiver and Char concatenation errors broke Kotlin compilation; disabling formatting validation was rejected. Theme picker and renderer diverged; incomplete expressions lost their structured display; feature layout was revised repeatedly. Prevent with atomic commits, preflight gates, single effective-theme source, visual acceptance criteria and regression tests. Math-specific behavior belongs in math.md, not in every app.
+Resource references were missing in intermediate commits; new LaTeX imports preceded Gradle wiring; Compose DSL receiver and Char concatenation errors broke Kotlin compilation; disabling formatting validation was rejected. Theme picker and renderer diverged; incomplete expressions lost their structured display; feature layout was revised repeatedly. An Arabic resource file was copied from English: key sets and `%` signatures matched, so both static gates passed while buttons and dialogs stayed English; a duplicated `%1$d` index also passed signature parity. Prevent with atomic commits, preflight gates, single effective-theme source, visual acceptance criteria, value-level localization checks and regression tests. Math-specific behavior belongs in math.md, not in every app.
 
 ## Refactoring gate (all applications)
 Removing, renaming or changing a feature, callback, state field, resource, composable, type, argument or dependency is a cross-reference change, not just a declaration edit.

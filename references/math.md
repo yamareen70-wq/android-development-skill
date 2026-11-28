@@ -5,6 +5,13 @@
 - Keep internal values separate from localized display; support degree/radian modes where relevant. Run expensive computation off the main thread, with cancellation.
 - Test 0.1+0.2, 1/3, zero division, nested parentheses, negative exponents, precedence, malformed input and extreme values. Graph discontinuities without connecting across invalid samples.
 
+## Numerical guardrails (generalized)
+- Exact decimal linear algebra must not invent zero pivots: with BigDecimal elimination, `signum() == 0` is the only absent-pivot test. A fixed relative magnitude threshold silently reduces the rank of matrices with legitimate small pivots and corrupts RREF/inverses. Use the same zero test in every elimination path.
+- Reciprocal trigonometry needs a real pole test, not an absolute small-denominator cut-off. `csc(1e-15)` and `cot(1e-15)` are finite; reject only zero or ulp-level numerical noise at a multiple of pi, and add tests for both valid small arguments and exact poles.
+- Numerical root search must evaluate each candidate once and reuse the result; double evaluation wastes budget and can mix two different samples. Rethrow structural failures (LIMIT, INVALID_INPUT, ARITHMETIC) instead of converting them into `NaN` sampling misses.
+- When a widened working MathContext is used for numerical calculus, apply it consistently to series/table terms as well as derivatives, integrals and limits, then round once at the end.
+- A displayed intermediate step must be derived from the same operands as the computed value; a correct number with a mismatched formula teaches the wrong rule. Assert both value and expression in trace tests.
+
 ## Optional scientific calculator/editor lessons
 Only apply when the application actually handles math. Agree on a keypad row map and display allocation before implementation; keep editing, evaluation and previous answer coherent. Use a real structured expression model or token-aware cursor with insertion/deletion at valid boundaries, left/right navigation, saved state, and tests for editing functions/constants. Use a presentation-only LaTeX renderer (not code execution), keep input/evaluation separate, and show valid incomplete expressions with placeholders for missing operands, exponents, denominators and function arguments. Preserve the formula while typing and in history. Test mixed operators, partial/deleted expressions, nested fractions, malformed inputs, scientific notation, large results and renderer fallback. Render math labels with appropriate formula fonts and content colors; accessible labels must remain localized. Verify dependency initialization and license, font resources, Android escaping and percent handling; never weaken translation guards.
 

@@ -16,6 +16,24 @@ FORMAT = re.compile(r'%(?:(\d+)\$)?[-#+ 0,(<]*\d*(?:\.\d+)?([tT][a-zA-Z]|[a-zA-Z
 REF = re.compile(r'(?<![\w.])R\.(string|plurals|array)\.(\w+)')
 XML_REF = re.compile(r'^@(string|plurals|array)/([\w]+)$')
 ANDROID = "{http://schemas.android.com/apk/res/android}"
+# Shared mathematical/technical notation is allowed to be identical in both locales.
+# This is a notation allowlist, not a suppression of ordinary translatable UI words.
+MATH_NOTATION = frozenset("""
+deg rad ans del exp shift menu cas gcd lcm rref floor ceil round trunc sgn factor
+mod min max sec csc cot atan ncr npr lim det tr sinh cosh tanh sin cos tan log abs dx pi
+""".split())
+
+def untranslated_candidate(value):
+    """Identical values are suspicious only when they contain natural-language words."""
+    if "\\" in value:  # LaTeX and other notation markup
+        return False
+    words = re.findall(r"[A-Za-z]{3,}", value)
+    return bool(words) and not all(word.lower() in MATH_NOTATION for word in words)
+
+def repeated_index(value):
+    """%1$d ... %1$d cannot be formatted with two distinct arguments."""
+    indexes = [int(position) for position, _ in FORMAT.findall(value) if position]
+    return len(indexes) > 1 and len(set(indexes)) == 1
 TEXT_ATTRS = {"text","title","label","hint","summary","contentDescription","stateDescription","paneTitle","tooltipText","description","dialogTitle","dialogMessage","positiveButtonText","negativeButtonText","textOn","textOff"}
 
 def signature(value):
@@ -132,6 +150,8 @@ def inspect(root):
                         vals = {i:"".join(item.itertext()).strip() for i,item in enumerate(items)}
                 if not vals or any(not v for v in vals.values()):
                     add(p,1,f"Empty localized value: {name}")
+                if kind == "string" and repeated_index(vals.get("value", "")):
+                    add(p,1,f"Repeated single format index: {name}")
                 store[key] = (p,vals)
     for p, code in ui_sources:
         # Conservative direct/one-hop checks, not full Kotlin/Java data-flow analysis.
@@ -175,6 +195,8 @@ def inspect(root):
                 for item in set(ev)&set(av):
                     if signature(ev[item])!=signature(av[item]):
                         add(ap,1,f"Format placeholder mismatch: {key[1]}")
+                    elif ev[item]==av[item] and untranslated_candidate(ev[item]):
+                        add(ap,1,f"Untranslated value identical in both locales: {key[1]}")
     for p,line,key in source_refs+xml_refs:
         # Find the owning module or standalone template resource directory.
         owner = next((a/"res" for a in p.parents if a/"res" in groups),None)
@@ -218,6 +240,18 @@ def self_test():
         assert inspect(root)
         ar.write_text('<resources><string name="home" translatable="false">الرئيسية %1$d</string></resources>',encoding="utf-8")
         assert inspect(root)
+        en_file=root/"res"/"values"/"strings.xml"
+        en_file.write_text('<resources><string name="home">Home %1$d</string></resources>',encoding="utf-8")
+        ar.write_text('<resources><string name="home">الرئيسية %1$d</string></resources>',encoding="utf-8")
+        assert not inspect(root)
+        ar.write_text('<resources><string name="home">Home %1$d</string></resources>',encoding="utf-8")
+        assert inspect(root)  # untranslated natural-language value
+        en_file.write_text('<resources><string name="home">%1$d × %1$d</string></resources>',encoding="utf-8")
+        ar.write_text('<resources><string name="home">%1$d × %1$d</string></resources>',encoding="utf-8")
+        assert inspect(root)  # one index cannot supply two arguments
+        en_file.write_text('<resources><string name="home">sin</string></resources>',encoding="utf-8")
+        ar.write_text('<resources><string name="home">sin</string></resources>',encoding="utf-8")
+        assert not inspect(root)  # shared mathematical notation
     print("Translation guard self-tests passed.")
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 - Test rotation, process recreation, navigation, offline behavior, dark/light, RTL, accessibility, permissions and storage migrations where applicable.
 - Do not commit local.properties, signing keys, credentials, build outputs or personal information. Include README and reproducible setup steps.
 - Report commands, observed outcomes, remaining errors and limitations. Never fabricate test results.
+- If the user explicitly forbids Gradle or local builds, do not run them; report that build/test/lint were not executed and rely on static guards plus existing CI evidence only.
 
 - Run `python scripts/check-material3.py` and `python scripts/check-material3.py /path/to/generated-app`. Resolve banned legacy UI imports, dependencies and layout resources. Inspect official component use manually, then build/test/lint.
 
