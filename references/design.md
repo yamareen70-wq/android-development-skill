@@ -6,3 +6,5 @@
 - Use Canvas for custom graphs or shapes; separate coordinate transforms from drawing, clip to plot bounds, cache expensive work, handle pan/zoom and expose accessible alternatives. Do not put business logic in draw callbacks.
 
 - Use templates/design-system/components/ for the approved AppPalette UI Kit draft. Prefer caller-owned state and localized labels. See templates/design-system/README.md for verified scope and pending native work.
+
+- Mandatory: follow [Material 3 only policy](material3-policy.md). Do not build lookalikes for official components. Compose layout primitives and domain graphics are permitted; all standard controls must use official Material 3 APIs.

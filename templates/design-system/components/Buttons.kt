@@ -51,9 +51,10 @@ enum class ButtonKind { FILLED, OUTLINED, TONAL, ELEVATED, TEXT, DESTRUCTIVE }
         }
     }
 }
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable fun AppSplitButton(label: String, menuLabel: String, onClick: () -> Unit, onMenu: () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        AppButton(label, onClick)
-        AppButton(menuLabel, onMenu, kind = ButtonKind.TONAL)
-    }
+    SplitButtonLayout(
+        leadingButton = { SplitButtonDefaults.LeadingButton(onClick = onClick) { Text(label) } },
+        trailingButton = { SplitButtonDefaults.TrailingButton(onClick = onMenu) { Text(menuLabel) } }
+    )
 }

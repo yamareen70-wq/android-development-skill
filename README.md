@@ -11,3 +11,6 @@ Clone the repository and run `python scripts/install-skill.py --user` or `python
 See starter/README.md for build instructions. Choose optional components using references/capabilities.md. The previous calculator sample is preserved in examples/calculator/ as a separate demonstration.
 ## Validation
 Run `python scripts/check-skill.py` and Android build/test/lint. See GitHub Actions for observed outcomes.
+
+## Mandatory Material 3 policy
+All app-owned standard UI uses official Compose Material 3 components. See [policy](references/material3-policy.md) and run `python scripts/check-material3.py` before build.

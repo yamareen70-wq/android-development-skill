@@ -6,12 +6,14 @@ description: Build, extend, review, debug and test any native Android applicatio
 This is a domain-independent skill, not a calculator generator.
 ## Workflow
 1. Inspect existing code, requirements, build configuration and conventions. Identify user journeys, data models, permissions, target SDK, offline needs, security, accessibility and device constraints.
-2. Select the minimum necessary architecture and dependencies. Default to Kotlin, Compose, Material 3 (Expressive where supported), lifecycle-aware state and unidirectional data flow. Preserve existing architecture when modifying projects unless migration is requested.
+2. Select the minimum necessary architecture and dependencies. Require Kotlin, Compose and official Material 3 (Expressive where supported), lifecycle-aware state and unidirectional data flow. Preserve existing architecture when modifying projects unless migration is requested.
 3. Verify actual APIs and compatible versions from official documentation before dependency changes. Never invent APIs or claim a build passed without running it.
 4. For new projects use starter/ or scripts/generate-project.py. Replace neutral sample screens with the actual requested features. Never add calculator, graph, history or math UI unless requested.
 5. Read references/architecture.md, references/design.md and references/quality.md; choose other references only for relevant capabilities.
 6. Implement real end-to-end features with loading, empty, error, permission and offline states as applicable. Use resource strings, light/dark, responsive layouts, RTL, accessible semantics and least privilege.
 7. Build, lint and test; report observed outcomes and limitations. Preserve existing data, application ID and signing config.
+## Mandatory Material 3 UI
+Follow references/material3-policy.md without exception for app-owned standard widgets. Use only official androidx.compose.material3 components, not Android Views, XML layouts, AppCompat, Material 2 or hand-built substitutes. Compose layout/runtime primitives and necessary OS-owned surfaces are allowed. When an official component is unavailable in the pinned version, select an official M3 alternative or report the limitation. Apply the static check and verify builds; do not add a legacy UI dependency to work around an API error.
 ## Default color system
 Use the custom Sky/Slate Rose color system in all new apps, with Material 3 / Expressive components unchanged. Default to automatic system theme; provide persistent System, Light and Dark settings. Read references/color-system.md, use templates/design-system/SkillTheme.kt or the Expressive variant. No dynamic wallpaper color by default; only change palettes or override this system on explicit user request. Keep colors centralized and check contrast. Preserve existing app design on maintenance tasks unless a theme migration is requested.
 ## Reusable UI kit

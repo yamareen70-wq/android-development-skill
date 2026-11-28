@@ -1,4 +1,4 @@
-import argparse, re, shutil
+import argparse, re, shutil, subprocess, sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 p=argparse.ArgumentParser()
@@ -30,4 +30,5 @@ for f in (a.destination/"app/src/main/res").glob("values*/strings.xml"):
     name=escape(a.name.replace("\\","\\\\").replace("'","\\'").replace('"','\\"'))
     s=re.sub(r'(<string name="app_name">).*?(</string>)',lambda m:m[1]+name+m[2],s)
     f.write_text(s,encoding="utf-8")
+subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(a.destination)], check=True)
 print(a.destination)

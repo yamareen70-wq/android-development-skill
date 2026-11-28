@@ -25,8 +25,21 @@ import androidx.compose.ui.text.input.VisualTransformation
         trailingIcon = trailing, supportingText = supporting, isError = error != null,
         keyboardOptions = options, visualTransformation = transform, singleLine = singleLine, shape = UiTokens.field)
 }
-@Composable fun AppSearch(value: String, onChange: (String) -> Unit, label: String, trailing: @Composable (() -> Unit)? = null) {
-    AppField(value, onChange, label, trailing = trailing, filled = true)
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable fun AppSearch(value: String, onChange: (String) -> Unit, label: String,
+    expanded: Boolean, onExpandedChange: (Boolean) -> Unit, onSearch: (String) -> Unit,
+    trailing: @Composable (() -> Unit)? = null, results: @Composable ColumnScope.() -> Unit = {}) {
+    DockedSearchBar(
+        inputField = {
+            SearchBarDefaults.InputField(
+                query = value, onQueryChange = onChange, onSearch = onSearch,
+                expanded = expanded, onExpandedChange = onExpandedChange,
+                placeholder = { Text(label) }, trailingIcon = trailing
+            )
+        },
+        expanded = expanded, onExpandedChange = onExpandedChange,
+        content = results
+    )
 }
 @Composable fun AppSwitch(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) { Switch(checked, onChange, enabled = enabled) }
 @Composable fun AppCheckbox(checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) { Checkbox(checked, onChange, enabled = enabled) }

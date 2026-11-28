@@ -5,7 +5,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
@@ -22,16 +21,9 @@ import androidx.compose.ui.text.style.TextAlign
         if(action != null && onAction != null) AppButton(action, onAction, kind = ButtonKind.TONAL)
     }
 }
-@Composable fun AppSkeleton() {
-    val c = MaterialTheme.colorScheme.surfaceContainerHighest
-    Row(horizontalArrangement = Arrangement.spacedBy(UiTokens.small)) {
-        Box(Modifier.size(48.dp).background(c, UiTokens.field))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiTokens.small)) {
-            Box(Modifier.fillMaxWidth(.9f).height(12.dp).background(c, UiTokens.button))
-            Box(Modifier.fillMaxWidth(.6f).height(12.dp).background(c, UiTokens.button))
-        }
-    }
-}
+// Material 3 has no standard skeleton widget in the pinned API.
+// Use its official progress indicator instead of a hand-drawn imitation.
+@Composable fun AppLoading() { LinearProgressIndicator(Modifier.fillMaxWidth()) }
 @Composable fun AppBanner(message: String, icon: ImageVector? = null) {
     Surface(shape = UiTokens.field, color = MaterialTheme.colorScheme.secondaryContainer) {
         Row(Modifier.fillMaxWidth().padding(UiTokens.compact), horizontalArrangement = Arrangement.spacedBy(UiTokens.small), verticalAlignment = Alignment.CenterVertically) {

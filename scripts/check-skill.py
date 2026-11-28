@@ -1,9 +1,13 @@
 from pathlib import Path
+import subprocess, sys
 root=Path(__file__).resolve().parents[1]
 required=["references/color-system.md","templates/design-system/SkillTheme.kt","templates/material3-expressive/SkillTheme.kt","starter/app/src/test/java/skill/template/AppPaletteTest.kt","SKILL.md","AGENTS.md","references/capabilities.md","starter/app/build.gradle.kts","starter/app/src/main/java/skill/template/MainActivity.kt","starter/app/src/main/java/skill/template/AppViewModel.kt","scripts/generate-project.py","templates/math-engine/MathEngine.kt","examples/calculator/app/build.gradle.kts"]
 required += ["templates/design-system/README.md"] + ["templates/design-system/components/"+name+".kt" for name in ("UiTokens","Buttons","Inputs","Containers","Navigation","Feedback","Screens")]
+required += ["references/material3-policy.md", "scripts/check-material3.py"]
 missing=[p for p in required if not (root/p).is_file()]
 if missing: raise SystemExit("Missing: "+", ".join(missing))
 assert not list((root/"starter").rglob("CalculatorViewModel.kt"))
 assert not list((root/"starter").rglob("MathEngine.kt"))
 print("Required files exist; neutral starter contains no calculator engine.")
+
+subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(root)], check=True)
