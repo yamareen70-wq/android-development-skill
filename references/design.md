@@ -5,7 +5,7 @@
 - Respect system insets, edge-to-edge, font scaling, accessibility semantics, touch targets of at least 48 dp and contrast. Use start/end rather than left/right for layouts. Keep math expressions LTR when appropriate.
 - Use Canvas for custom graphs or shapes; separate coordinate transforms from drawing, clip to plot bounds, cache expensive work, handle pan/zoom and expose accessible alternatives. Do not put business logic in draw callbacks.
 
-- Use templates/design-system/components/ for the approved AppPalette UI Kit draft. Prefer caller-owned state and localized labels. See templates/design-system/README.md for verified scope and pending native work.
+- If the user asks for secondary tools without dialogs, place them as collapsible sections inside the primary content/display area rather than replacing it with tabs or popups. Hoist each section's state above the collapsible boundary so entered values and results survive collapse, and keep the main task visible at all times. Use official Material 3 buttons for section headers and LTR where the user requires it. See templates/design-system/components/ for the approved AppPalette UI Kit draft and templates/design-system/README.md for verified scope and pending native work. Prefer caller-owned state and localized labels.
 
 - Mandatory: follow [Material 3 only policy](material3-policy.md). Do not build lookalikes for official components. Compose layout primitives and domain graphics are permitted; all standard controls must use official Material 3 APIs.
 
