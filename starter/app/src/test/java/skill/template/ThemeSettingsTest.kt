@@ -2,7 +2,6 @@ package skill.template
 
 import org.junit.Assert.*
 import org.junit.Test
-import androidx.compose.ui.graphics.Color
 
 class ThemeSettingsTest {
     @Test fun defaultsAndSystemMode() {
@@ -20,13 +19,15 @@ class ThemeSettingsTest {
     }
     @Test fun semanticAndColorRoles() {
         for (p in AppPalette.entries) {
-            val c = p.colorScheme()
-            assertEquals(p.background, c.surface)
-            assertEquals(p.accent, c.primaryContainer)
+            val resolved = PaletteResourceFixture.palette(p)
+            val support = PaletteResourceFixture.support
+            val c = resolved.colorScheme(support)
+            assertEquals(resolved.background, c.surface)
+            assertEquals(resolved.accent, c.primaryContainer)
             for ((fg,bg) in listOf(c.onSecondary to c.secondary, c.onTertiary to c.tertiary, c.onTertiaryContainer to c.tertiaryContainer, c.onErrorContainer to c.errorContainer)) {
                 assertTrue(p.name, contrast(fg,bg) >= 4.5f)
             }
-            val semantic = semanticColors(c)
+            val semantic = semanticColors(c, support)
             for (role in listOf(semantic.success, semantic.warning, semantic.info)) {
                 assertTrue(p.name, contrast(role.foreground,c.surface) >= 4.5f)
                 assertTrue(p.name, contrast(role.onContainer,role.container) >= 4.5f)

@@ -15,3 +15,9 @@ subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(root
 
 subprocess.run([sys.executable, str(root/"starter/tools/check-ui-resources.py"), "--self-test"], check=True)
 subprocess.run([sys.executable, str(root/"starter/tools/check-ui-resources.py"), str(root)], check=True)
+
+for rel in ("AppPalette.kt", "res/values/colors.xml", "res/values-night/colors.xml"):
+    canonical = root/"starter/app/src/main"/("java/skill/template/AppPalette.kt" if rel == "AppPalette.kt" else rel)
+    shared = root/"templates/theme-resources"/rel
+    if canonical.read_bytes() != shared.read_bytes():
+        raise SystemExit("Theme resource copies differ: "+rel)

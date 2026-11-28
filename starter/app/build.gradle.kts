@@ -17,6 +17,9 @@ android {
         versionName = "1.0.0"
     }
     buildFeatures { compose = true }
+    testOptions {
+        unitTests.all { it.systemProperty("palette.resource.file", file("src/main/res/values/colors.xml").absolutePath) }
+    }
     lint {
         abortOnError = true
         fatal += setOf("HardcodedText", "SetTextI18n", "MissingTranslation")

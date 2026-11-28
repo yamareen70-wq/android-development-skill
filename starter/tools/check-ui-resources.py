@@ -6,8 +6,7 @@ import tempfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-SKIP = {".git", ".gradle", ".idea", "build", "__pycache__", "test", "androidTest"}
-PALETTE_TEMPLATES = {"templates/design-system/SkillTheme.kt", "templates/material3-expressive/SkillTheme.kt"}
+SKIP = {".git", ".gradle", ".idea", "build", "__pycache__"}
 TOKEN = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
 RAW_COLOR = re.compile(r'\b(?:Color|android\.graphics\.Color)\s*\(|\bColor\s*\.\s*(?:Black|White|Red|Green|Blue|Yellow|Cyan|Magenta|Gray|DarkGray|LightGray|Transparent|rgb|argb|parseColor)\b|\b0[xX][0-9a-fA-F_]{6,}\b')
 UI = re.compile(r'@(?:[\w.]+\.)?Composable\b|\b(?:setContent|Text|BasicText|TextField|OutlinedTextField|Icon|AppButton|AppField|AppBanner|AppState|AppConfirm|AppTopBar|AppScreen|AppDestination|showSnackbar|Toast\.makeText)\s*\(')
@@ -30,15 +29,18 @@ def inspect(root):
                 return "".join("\n" if c == "\n" else " " for c in m.group())
             code = TOKEN.sub(mask, source)
             no_comments = TOKEN.sub(lambda m: mask(m) if m.group().startswith(("//", "/*")) else m.group(), source)
-            allowed_palette = (p.name == "AppPalette.kt" and "src/main" in rel.as_posix()) or rel.as_posix() in PALETTE_TEMPLATES
-            if not allowed_palette:
-                for m in RAW_COLOR.finditer(code):
-                    add(p, code.count("\n", 0, m.start())+1, "Raw color outside centralized palette; use theme roles")
-            if UI.search(code):
+            is_test = any(part in {"test", "androidTest", "tests"} for part in rel.parts)
+            for m in RAW_COLOR.finditer(code):
+                # A JVM test may convert an actual XML resource value into a Color.
+                # It is never a literal or a production exception.
+                if is_test and m.group().strip() == "Color(" and re.match(r"raw\.toLong\(16\)\)", code[m.end():]):
+                    continue
+                add(p, code.count("\n", 0, m.start())+1, "Raw color in Kotlin/Java; define values only in XML color resources")
+            if not is_test and UI.search(code):
                 for m in TOKEN.finditer(source):
                     if m.group().startswith(('"', "'")):
                         add(p, source.count("\n",0,m.start())+1, "Literal in UI source; use localized resources or move non-display identifiers out of UI")
-            else:
+            elif not is_test:
                 for m in LITERAL_AT_SINK.finditer(no_comments):
                     add(p, no_comments.count("\n",0,m.start())+1, "Hardcoded display text")
         elif p.suffix == ".xml":
@@ -78,6 +80,10 @@ def self_test():
         ui.write_text('@Composable fun Screen() { val title = "Hello"; Text(title) }', encoding="utf-8")
         assert inspect(root)
         ui.write_text('@Composable fun Screen() { Text(stringResource(R.string.home), color = MaterialTheme.colorScheme.onSurface) }', encoding="utf-8")
+        assert not inspect(root)
+        ui.write_text('enum class AppPalette { SAMPLE; val color = Color(0xFF123456) }', encoding="utf-8")
+        assert inspect(root)
+        ui.write_text('@Composable fun Screen() { Text(stringResource(R.string.home), color = colorResource(R.color.window)) }', encoding="utf-8")
         assert not inspect(root)
         res = root/"res"/"values"
         res.mkdir(parents=True)
