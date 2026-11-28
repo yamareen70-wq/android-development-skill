@@ -6,7 +6,15 @@ on:
 permissions:
   contents: read
 jobs:
+  resource-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-skill.py
+      - run: python3 scripts/generate-project.py /tmp/plain-app --package com.example.plain
+      - run: python3 scripts/generate-project.py /tmp/kit-app --package com.example.kit --with-ui-kit
   build:
+    needs: resource-check
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:

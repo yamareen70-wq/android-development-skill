@@ -15,4 +15,4 @@ fun semanticColors(scheme: ColorScheme, support: PaletteSupport): SemanticColors
     }
     return SemanticColors(role(support.success), role(support.warning), role(support.info))
 }
-val LocalSemanticColors = staticCompositionLocalOf<SemanticColors> { error("Use SkillTheme") }
+val LocalSemanticColors = staticCompositionLocalOf<SemanticColors> { throw IllegalStateException() }

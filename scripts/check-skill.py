@@ -21,3 +21,6 @@ for rel in ("AppPalette.kt", "res/values/colors.xml", "res/values-night/colors.x
     shared = root/"templates/theme-resources"/rel
     if canonical.read_bytes() != shared.read_bytes():
         raise SystemExit("Theme resource copies differ: "+rel)
+
+subprocess.run([sys.executable, str(root/"starter/tools/check-translations.py"), "--self-test"], check=True)
+subprocess.run([sys.executable, str(root/"starter/tools/check-translations.py"), str(root)], check=True)

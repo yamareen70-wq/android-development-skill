@@ -31,4 +31,5 @@ for f in (a.destination/"app/src/main/res").glob("values*/strings.xml"):
     f.write_text(s,encoding="utf-8")
 subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(a.destination)], check=True)
 subprocess.run([sys.executable, str(a.destination/"tools/check-ui-resources.py"), str(a.destination)], check=True)
+subprocess.run([sys.executable, str(a.destination/"tools/check-translations.py"), str(a.destination)], check=True)
 print(a.destination)

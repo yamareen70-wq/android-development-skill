@@ -58,3 +58,9 @@ val checkUiResources by tasks.registering(Exec::class) {
     commandLine(python.get(), rootProject.file("tools/check-ui-resources.py").absolutePath, rootProject.projectDir.absolutePath)
 }
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources) }
+
+val checkTranslations by tasks.registering(Exec::class) {
+    val python = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
+    commandLine(python.get(), rootProject.file("tools/check-translations.py").absolutePath, rootProject.projectDir.absolutePath)
+}
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkTranslations) }

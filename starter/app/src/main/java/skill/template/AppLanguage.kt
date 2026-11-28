@@ -10,14 +10,14 @@ import java.util.Locale
 
 /** A single locale source per OS version; no UI strings in this file. */
 object AppLanguage {
-    private const val STORE = "app_language"
-    private const val KEY = "language_tag"
+    private const val STORE = "app_language" // technical-literal: storage-key
+    private const val KEY = "language_tag" // technical-literal: storage-key
     private fun prefs(context: Context) =
         context.getSharedPreferences(STORE, Context.MODE_PRIVATE)
 
     fun current(context: Context): LanguageMode {
         if (Build.VERSION.SDK_INT >= 33) {
-            val locales = context.getSystemService(LocaleManager::class.java).applicationLocales
+            val locales = requireNotNull(context.getSystemService(LocaleManager::class.java)).applicationLocales
             return if (locales.isEmpty) LanguageMode.SYSTEM else LanguageMode.fromTag(locales[0].language)
         }
         return LanguageMode.fromTag(prefs(context).getString(KEY, null))
@@ -37,7 +37,7 @@ object AppLanguage {
     fun select(activity: Activity, mode: LanguageMode): Boolean {
         if (mode == current(activity)) return true
         if (Build.VERSION.SDK_INT >= 33) {
-            activity.getSystemService(LocaleManager::class.java).applicationLocales =
+            requireNotNull(activity.getSystemService(LocaleManager::class.java)).applicationLocales =
                 if (mode == LanguageMode.SYSTEM) LocaleList.getEmptyLocaleList()
                 else LocaleList.forLanguageTags(mode.tag)
             return true
@@ -54,7 +54,7 @@ object AppLanguage {
         if (Build.VERSION.SDK_INT < 33) return
         val old = prefs(context)
         if (!old.contains(KEY)) return
-        val manager = context.getSystemService(LocaleManager::class.java)
+        val manager = requireNotNull(context.getSystemService(LocaleManager::class.java))
         val mode = LanguageMode.fromTag(old.getString(KEY, null))
         if (manager.applicationLocales.isEmpty && mode != LanguageMode.SYSTEM) {
             manager.applicationLocales = LocaleList.forLanguageTags(mode.tag)
