@@ -11,7 +11,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 
-@Composable fun AppField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier.fillMaxWidth(),
+@Composable fun AppField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier,
     filled: Boolean = false, keyboard: KeyboardType = KeyboardType.Text, secret: Boolean = false,
     singleLine: Boolean = true, error: String? = null, enabled: Boolean = true,
     trailing: @Composable (() -> Unit)? = null) {

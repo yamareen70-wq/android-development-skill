@@ -13,10 +13,10 @@ android {
         applicationId = "skill.template"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        resourceConfigurations += listOf("en", "ar")
         versionCode = 1
         versionName = "1.0.0"
     }
+    androidResources { localeFilters += listOf("en", "ar") }
     buildFeatures { compose = true }
     testOptions {
         unitTests.all { it.systemProperty("palette.resource.file", file("src/main/res/values/colors.xml").absolutePath) }

@@ -23,10 +23,10 @@ private fun rememberAppScheme(dark: Boolean, lightPalette: AppPalette, darkPalet
 
 @Composable
 fun SkillTheme(
-    dark: Boolean = isSystemInDarkTheme(),
+    darkMode: Boolean = isSystemInDarkTheme(),
     lightPalette: AppPalette = AppPalette.SKY,
     darkPalette: AppPalette = AppPalette.SLATE_ROSE,
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(colorScheme = rememberAppScheme(dark, lightPalette, darkPalette), content = content)
+    MaterialTheme(colorScheme = rememberAppScheme(darkMode, lightPalette, darkPalette), content = content)
 }

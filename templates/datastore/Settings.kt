@@ -3,12 +3,15 @@ import android.content.Context
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.map
-private val Context.settings by preferencesDataStore(name = "settings") // technical-literal: storage-key
-class Settings(context: Context) {
-    private val store = context.applicationContext.settings
-    private val dark = booleanPreferencesKey("dark_mode") // technical-literal: storage-key
-    val darkMode = store.data.map { it[dark] }
-    suspend fun setDarkMode(value: Boolean?) {
-        store.edit { if (value == null) it.remove(dark) else it[dark] = value }
+
+// Optional domain preferences only. Appearance and language use the starter's own controllers.
+// Never duplicate theme, locale, or appearance keys here.
+private val Context.domainPreferences by preferencesDataStore(name = "domain_preferences") // technical-literal: storage-key
+class DomainSettings(context: Context) {
+    private val store = context.applicationContext.domainPreferences
+    private val onboardingComplete = booleanPreferencesKey("onboarding_complete") // technical-literal: storage-key
+    val completedOnboarding = store.data.map { it[onboardingComplete] ?: false }
+    suspend fun setOnboardingComplete(value: Boolean) {
+        store.edit { it[onboardingComplete] = value }
     }
 }

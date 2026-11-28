@@ -7,6 +7,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 
 // Generic layouts; callers own localized strings, navigation and domain state.
 @Composable fun AppScreen(title: String, bottomBar: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
@@ -22,6 +25,12 @@ import androidx.compose.foundation.verticalScroll
 }
 @Composable fun AppAppearanceScreen(title: String, modes: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     AppScreen(title) {
-        AppCard { modes.forEachIndexed { i, label -> AppListItem(label, onClick = { onSelect(i) }, trailing = { AppRadio(i == selected, { onSelect(i) }) }) } }
+        AppCard {
+            Column(Modifier.selectableGroup()) {
+                modes.forEachIndexed { i, label ->
+                    AppListItem(label, modifier = Modifier.selectable(selected = i == selected, onClick = { onSelect(i) }, role = Role.RadioButton), trailing = { RadioButton(i == selected, onClick = null) })
+                }
+            }
+        }
     }
 }
