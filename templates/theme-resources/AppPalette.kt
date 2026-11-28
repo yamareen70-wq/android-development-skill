@@ -76,7 +76,7 @@ data class PaletteColors(val dark: Boolean, val background: Color, val panel: Co
         val fixedTertiary = lerp(fixed, support.tertiarySeed, 0.5f)
         val error = readable(support, if (dark) support.errorDark else support.errorLight, bg)
         val errorBox = lerp(bg, error, 0.18f)
-        // The full M3 1.4 color scheme is populated so default purple never leaks in.
+        // The full Material 3 color scheme is populated so default purple never leaks in.
         // Exact source accent remains in primaryContainer; primary is contrast-corrected.
         return lightColorScheme(
             primary = action, onPrimary = bestInk(support, action),

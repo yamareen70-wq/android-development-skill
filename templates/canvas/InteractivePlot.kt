@@ -10,31 +10,35 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import kotlin.math.sin
-@Composable fun InteractivePlot(description:String, modifier:Modifier=Modifier) {
+
+// Domain layer supplies normalized coordinates [0, 1]; null marks a discontinuity.
+@Composable fun InteractivePlot(samples: List<Offset?>, description: String, modifier: Modifier = Modifier) {
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
-    val color=MaterialTheme.colorScheme.primary
-    val axes=MaterialTheme.colorScheme.outline
-    Canvas(modifier.semantics { contentDescription=description }.pointerInput(Unit) {
-        detectTransformGestures { _, delta, scale, _ ->
-            zoom=(zoom*scale).coerceIn(0.5f,10f)
-            pan=(pan+delta).let { Offset(it.x.coerceIn(-10000f,10000f),it.y.coerceIn(-10000f,10000f)) }
+    val color = MaterialTheme.colorScheme.primary
+    val axes = MaterialTheme.colorScheme.outline
+    Canvas(modifier.semantics { contentDescription = description }.pointerInput(Unit) {
+        detectTransformGestures { centroid, delta, scale, _ ->
+            val next = (zoom * scale).coerceIn(0.5f, 10f)
+            val center = Offset(size.width / 2f, size.height / 2f)
+            pan = centroid - center - (centroid - center - pan) * (next / zoom) + delta
+            zoom = next
         }
     }) {
-        val origin=Offset(size.width/2+pan.x,size.height/2+pan.y)
-        val unit=size.width/12f*zoom
-        if(unit<=0f) return@Canvas
+        val center = Offset(size.width / 2f, size.height / 2f)
+        fun map(p: Offset) = center + pan + Offset((p.x - .5f) * size.width * zoom, (.5f - p.y) * size.height * zoom)
         clipRect {
-            drawLine(axes,Offset(0f,origin.y),Offset(size.width,origin.y))
-            drawLine(axes,Offset(origin.x,0f),Offset(origin.x,size.height))
-            var prev:Offset?=null
-            for(i in 0..400) {
-                val px=size.width*i/400f
-                val x=(px-origin.x)/unit
-                val point=Offset(px,origin.y-sin(x)*unit)
-                prev?.let { drawLine(color,it,point,2.dp.toPx()) }
-                prev=point
+            drawLine(axes, map(Offset(0f, 0f)), map(Offset(1f, 0f)), 1.dp.toPx())
+            drawLine(axes, map(Offset(0f, 0f)), map(Offset(0f, 1f)), 1.dp.toPx())
+            var previous: Offset? = null
+            for (sample in samples) {
+                if (sample == null || sample.x !in 0f..1f || sample.y !in 0f..1f) {
+                    previous = null
+                    continue
+                }
+                val point = map(sample)
+                previous?.let { drawLine(color, it, point, 2.dp.toPx()) }
+                previous = point
             }
         }
     }

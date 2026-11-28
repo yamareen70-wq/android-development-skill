@@ -1,1 +1,1 @@
-Copy MathEngineTest.kt to src/test/java/skill/template and add JUnit 4 as a test dependency. Run testDebugUnitTest. These test cases are supplied but have not been executed in an Android project.
+Optional MathEngineTest.kt is compiled in the isolated optional-template CI job when enabled. Copy the engine and tests together; never add the math engine to a default project. Run testDebugUnitTest.

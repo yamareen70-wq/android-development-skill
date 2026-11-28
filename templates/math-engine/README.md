@@ -1,2 +1,3 @@
 # Scientific engine
 Supports + - * /, right-associative integer powers (-1000..1000), parentheses, unary signs, sqrt, abs, sin, cos, tan, ln, log, pi, e. Trigonometry/logarithms use Double approximations; decimal arithmetic uses BigDecimal. Angle mode is radians by default, optionally degrees. No implicit multiplication, fractional powers or symbolic algebra. Bound input length and nesting. Errors must be localized by UI.
+MathFailure.code is a domain error enum; map it to localized resources, never display exception messages. Powers require integer exponents; exact degree quadrants use exact sin/cos values and reject undefined tan. Other transcendental functions remain Double approximations.
