@@ -35,3 +35,6 @@ templates/ contains independent, opt-in components for general application devel
 
 ## Stable build baseline
 For new projects use the pinned version catalog and wrapper under starter/. Read references/build-toolchain.md. Keep Gradle/AGP/Kotlin/SDK/Compose versions compatible; do not introduce preview or dynamic dependencies. Validate the actual generated app before delivery.
+
+## Mandatory resource policy
+Follow references/ui-resource-policy.md. No hardcoded user-facing text or colors in app-owned UI; use localized resources and active Material 3/semantic theme roles. Central palette definitions and platform color resources are the only source-value locations. Run the strict resource guard, lint and review before delivery.

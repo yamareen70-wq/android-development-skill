@@ -20,3 +20,6 @@ See [appearance system](references/appearance.md). The starter includes centrali
 
 ## Stable toolchain
 The default template pins all build versions in [gradle/libs.versions.toml](starter/gradle/libs.versions.toml) and includes the official Gradle Wrapper for Windows and Unix. See [toolchain and verification policy](references/build-toolchain.md). Build status must be confirmed in Actions.
+
+## Mandatory resource policy
+Follow references/ui-resource-policy.md. No hardcoded user-facing text or colors in app-owned UI; use localized resources and active Material 3/semantic theme roles. Central palette definitions and platform color resources are the only source-value locations. Run the strict resource guard, lint and review before delivery.

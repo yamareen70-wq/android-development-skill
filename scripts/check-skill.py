@@ -12,3 +12,6 @@ assert not list((root/"starter").rglob("MathEngine.kt"))
 print("Required files exist; neutral starter has no domain-specific math engine.")
 
 subprocess.run([sys.executable, str(root/'scripts/check-material3.py'), str(root)], check=True)
+
+subprocess.run([sys.executable, str(root/"starter/tools/check-ui-resources.py"), "--self-test"], check=True)
+subprocess.run([sys.executable, str(root/"starter/tools/check-ui-resources.py"), str(root)], check=True)

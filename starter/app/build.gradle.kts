@@ -17,6 +17,10 @@ android {
         versionName = "1.0.0"
     }
     buildFeatures { compose = true }
+    lint {
+        abortOnError = true
+        fatal += setOf("HardcodedText", "SetTextI18n", "MissingTranslation")
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
         targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
@@ -43,3 +47,10 @@ dependencies {
     implementation(libs.core.splashscreen)
     testImplementation(libs.junit)
 }
+
+// Python 3 is required; fail closed before any app build.
+val checkUiResources by tasks.registering(Exec::class) {
+    val python = providers.environmentVariable("PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3")
+    commandLine(python.get(), rootProject.file("tools/check-ui-resources.py").absolutePath, rootProject.projectDir.absolutePath)
+}
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(checkUiResources) }
