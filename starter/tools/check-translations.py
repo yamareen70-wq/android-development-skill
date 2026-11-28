@@ -33,7 +33,7 @@ def signature(value):
 def technical_valid(category, line, literal):
     value = literal[1:-1]
     if category == "storage-key":
-        return bool(re.fullmatch(r"[a-z][a-z0-9_.-]*", value) and re.search(r"preferencesDataStore|PreferencesKey|SharedPreferencesMigration|\b(?:STORE|KEY)\s*=", line))
+        return bool(re.fullmatch(r"[a-z][a-z0-9_.-]*", value) and re.search(r"preferencesDataStore|PreferencesKey|SharedPreferencesMigration|\b(?:STORE|KEY|name)\s*=", line))
     if category == "locale-tag":
         return bool(re.fullmatch(r"(?:[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)?", value) or literal == "'-'")
     if category == "route-id":
