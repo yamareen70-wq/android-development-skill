@@ -1,6 +1,6 @@
 package skill.template
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
@@ -34,7 +34,7 @@ object AppLanguage {
     }
 
     /** On API 33+ the platform persists the language and recreates the Activity. */
-    fun select(activity: Activity, mode: LanguageMode): Boolean {
+    fun select(activity: ComponentActivity, mode: LanguageMode): Boolean {
         if (mode == current(activity)) return true
         if (Build.VERSION.SDK_INT >= 33) {
             requireNotNull(activity.getSystemService(LocaleManager::class.java)).applicationLocales =
