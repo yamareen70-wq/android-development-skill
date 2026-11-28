@@ -11,3 +11,6 @@ Mandatory localization: follow references/localization.md (Automatic, Arabic, En
 
 ## Pre-publication gates
 Read project-delivery.md. Run all three static checks together via generated `python tools/preflight.py`, then `--compile` for fast feedback and `--build` for full verification. Compile UI and resource changes as a coherent set; never commit dangling resource IDs or imports. A failed guard is evidence of a defect, not a reason to suppress checks. Add regression tests for every reproducible bug. Use feature branch CI when compilation is unavailable locally; verify the exact head SHA and inspect the first causal failure. Preserve reports even on failure. A successful static gate is not a successful APK build or device test.
+
+## Refactoring verification
+Apply the cross-reference audit in project-delivery.md whenever a declaration or feature is removed, renamed or changed. Search callers across source sets, especially callbacks in nested or infrequently used UI paths. Inspect the complete post-edit files and diff. A static guard pass is not a compile pass: require a separate successful compiler/resource step before full assembly, tests and lint. The starter workflow now exposes that step explicitly; skill CI includes a negative compiler-gate fixture in an isolated generated project. Do not replace semantic checks with a hardcoded identifier blacklist.

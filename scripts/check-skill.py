@@ -30,3 +30,7 @@ for rel in ("AppPalette.kt", "res/values/colors.xml", "res/values-night/colors.x
 
 subprocess.run([sys.executable, str(root/"starter/tools/check-translations.py"), "--self-test"], check=True)
 subprocess.run([sys.executable, str(root/"starter/tools/check-translations.py"), str(root)], check=True)
+
+workflow=(root/"starter/.github/workflows/android.yml").read_text(encoding="utf-8")
+if "tools/preflight.py --compile" not in workflow or "tools/preflight.py --build" not in workflow or workflow.index("tools/preflight.py --compile") > workflow.index("tools/preflight.py --build"):
+    raise SystemExit("Generated CI must compile before full build")

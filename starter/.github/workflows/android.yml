@@ -26,6 +26,8 @@ jobs:
       - name: Install pinned SDK
         run: sdkmanager --install "platforms;android-37.1" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
+      - name: Compile Kotlin and process resources
+        run: python3 tools/preflight.py --compile
       - name: Build, unit tests and lint
         run: python3 tools/preflight.py --build
       - name: Upload test and lint reports

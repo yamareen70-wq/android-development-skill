@@ -66,6 +66,26 @@ jobs:
           cp templates/math-engine/MathEngine.kt templates/canvas/Plot.kt templates/canvas/InteractivePlot.kt "$dest/"
           cp tests/MathEngineTest.kt "$testdest/"
           sed -i 's/package skill.template/package com.example.generated/' "$dest/MathEngine.kt" "$dest/Plot.kt" "$dest/InteractivePlot.kt" "$testdest/MathEngineTest.kt"
+      - name: Compile generated project
+        working-directory: /tmp/generated-app
+        run: python3 tools/preflight.py --compile
+      - name: Verify compiler rejects an unresolved reference
+        if: matrix.ui-kit == 'plain'
+        working-directory: /tmp/generated-app
+        shell: bash
+        run: |
+          fixture=app/src/main/java/com/example/generated/CompilerGateFixture.kt
+          trap 'rm -f "$fixture"' EXIT
+          printf 'package com.example.generated\ninternal fun compilerGateFixture() = deliberatelyMissingReferenceForGate()\n' > "$fixture"
+          if python3 tools/preflight.py --compile > /tmp/compiler-gate.log 2>&1; then
+            cat /tmp/compiler-gate.log
+            echo "Compiler gate incorrectly accepted invalid code"
+            exit 1
+          fi
+          cat /tmp/compiler-gate.log
+          grep -i 'unresolved reference' /tmp/compiler-gate.log
+          grep -F 'deliberatelyMissingReferenceForGate' /tmp/compiler-gate.log
+          rm -f "$fixture"
       - name: Verify and build with pinned wrapper
         working-directory: /tmp/generated-app
         run: |

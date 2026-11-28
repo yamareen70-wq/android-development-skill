@@ -15,4 +15,9 @@ if a.compile or a.build:
     if os.name == "nt":
         cmd = ["cmd.exe", "/c", *cmd]
     subprocess.run(cmd, cwd=root, check=True)
-print("Requested preflight gates passed.")
+if a.build:
+    print("Static checks, assembly, unit tests and lint passed.")
+elif a.compile:
+    print("Static checks and Kotlin/resource compilation passed; full build and tests not run.")
+else:
+    print("Static checks passed only; Kotlin compilation and Android tests not run.")
