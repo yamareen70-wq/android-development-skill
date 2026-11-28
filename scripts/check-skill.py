@@ -1,6 +1,6 @@
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-required=["SKILL.md","AGENTS.md","references/capabilities.md","starter/app/build.gradle.kts","starter/app/src/main/java/skill/template/MainActivity.kt","starter/app/src/main/java/skill/template/AppViewModel.kt","scripts/generate-project.py","templates/math-engine/MathEngine.kt","examples/calculator/app/build.gradle.kts"]
+required=["references/sai-colors.md","templates/design-system/SkillTheme.kt","templates/material3-expressive/SkillTheme.kt","starter/app/src/test/java/skill/template/SaiPaletteTest.kt","SKILL.md","AGENTS.md","references/capabilities.md","starter/app/build.gradle.kts","starter/app/src/main/java/skill/template/MainActivity.kt","starter/app/src/main/java/skill/template/AppViewModel.kt","scripts/generate-project.py","templates/math-engine/MathEngine.kt","examples/calculator/app/build.gradle.kts"]
 missing=[p for p in required if not (root/p).is_file()]
 if missing: raise SystemExit("Missing: "+", ".join(missing))
 assert not list((root/"starter").rglob("CalculatorViewModel.kt"))

@@ -1,5 +1,5 @@
 # Compose and design system
-- Use MaterialTheme colorScheme, typography and shapes; centralize spacing, sizes and motion tokens. Avoid hardcoded colors in reusable components. Respect dynamic color when enabled and provide fallback palettes.
+- Use MaterialTheme colorScheme, typography and shapes; centralize spacing, sizes and motion tokens. Avoid hardcoded colors in reusable components. Default to the SAI/Ruby palette system in references/sai-colors.md. Dynamic wallpaper color is disabled unless explicitly requested; maintain centralized roles, including system bars, and persist System/Light/Dark mode.
 - Prefer Material 3 Expressive components and motion where supported by the verified dependency version. Use ordinary Material 3 fallbacks when unavailable.
 - Build reusable buttons, cards, dialogs, top bars, inputs and feedback. Hoist state, keep composables focused, use previews for light/dark and RTL.
 - Respect system insets, edge-to-edge, font scaling, accessibility semantics, touch targets of at least 48 dp and contrast. Use start/end rather than left/right for layouts. Keep math expressions LTR when appropriate.
