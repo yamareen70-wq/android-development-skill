@@ -3,12 +3,12 @@ name: android-development
 description: Build, extend, review, debug and test any native Android application using Kotlin and Jetpack Compose, Material 3 Expressive and a reusable design system. Select persistence, graphics, math, networking and device integrations only as required.
 ---
 # General Android development skill
-This is a domain-independent skill, not a calculator generator.
+This is a domain-independent skill for building and maintaining Android applications.
 ## Workflow
 1. Inspect existing code, requirements, build configuration and conventions. Identify user journeys, data models, permissions, target SDK, offline needs, security, accessibility and device constraints.
 2. Select the minimum necessary architecture and dependencies. Require Kotlin, Compose and official Material 3 (Expressive where supported), lifecycle-aware state and unidirectional data flow. Preserve existing architecture when modifying projects unless migration is requested.
 3. Verify actual APIs and compatible versions from official documentation before dependency changes. Never invent APIs or claim a build passed without running it.
-4. For new projects use starter/ or scripts/generate-project.py. Replace neutral sample screens with the actual requested features. Never add calculator, graph, history or math UI unless requested.
+4. For new projects use starter/ or scripts/generate-project.py. Replace neutral sample screens with the actual requested features. Add only screens and capabilities required by the user's application.
 5. Read references/architecture.md, references/design.md and references/quality.md; choose other references only for relevant capabilities.
 6. Implement real end-to-end features with loading, empty, error, permission and offline states as applicable. Use resource strings, light/dark, responsive layouts, RTL, accessible semantics and least privilege.
 7. Build, lint and test; report observed outcomes and limitations. Preserve existing data, application ID and signing config.
@@ -31,4 +31,4 @@ For new UI work, consult templates/design-system/README.md and reuse relevant Ap
 - BigDecimal/math engine: only for financial/scientific/precision calculations.
 - Tests: unit, integration, Compose UI and migration tests according to risk.
 ## Resources
-templates/ contains opt-in components; examples/calculator/ is an optional example, never the default project. See references/capabilities.md for selection rules. See README.md for installation and generator commands.
+templates/ contains independent, opt-in components for general application development. See references/capabilities.md for selection rules. See README.md for installation and generator commands.

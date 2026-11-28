@@ -1,2 +1,0 @@
-# Calculator integration
-Use MathEngine.evaluate on the domain layer, expose input/result/error through ViewModel StateFlow, and collect with collectAsStateWithLifecycle. Render ActionPanel and localize labels. Save successful expressions to HistoryDao and preferences through Settings. Feed normalized finite values or null gaps to Plot; supply explicit chart dimensions and an accessible description. Do not save invalid evaluations.

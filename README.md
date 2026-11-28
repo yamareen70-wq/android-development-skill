@@ -8,7 +8,7 @@ The optional UI kit is available with `--with-ui-kit`; see [native draft and sta
 Clone the repository and run `python scripts/install-skill.py --user` or `python scripts/install-skill.py --project /path/to/project`. Reload the agent and invoke $android-development.
 ## Generate
 `python scripts/generate-project.py ../MyApp --package com.example.myapp --name "My App"`
-See starter/README.md for build instructions. Choose optional components using references/capabilities.md. The previous calculator sample is preserved in examples/calculator/ as a separate demonstration.
+See starter/README.md for build instructions. Choose optional components using references/capabilities.md.
 ## Validation
 Run `python scripts/check-skill.py` and Android build/test/lint. See GitHub Actions for observed outcomes.
 
