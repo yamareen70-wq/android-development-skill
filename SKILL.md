@@ -17,3 +17,6 @@ Native Android only unless asked otherwise. Support light/dark and Arabic/Englis
 
 ## Source templates
 Read templates/README.md, select relevant source templates, adapt package names and verify dependencies. Do not copy every template indiscriminately. Read examples/calculator.md for integration and tests/README.md for testing. Source templates are not a standalone build. Run python scripts/check-skill.py to check required files.
+
+## Full starter and generation
+Read starter/README.md. Generate an isolated project with `python scripts/generate-project.py path/to/new-project --package com.example.app`. Use the included Hilt, Navigation Compose, StateFlow, Room, DataStore and MaterialExpressiveTheme integration as a baseline. Run Android build/test/lint and report actual results. Do not claim the sample sine plot supports arbitrary functions or that Double transcendental functions are exact. Install this skill using scripts/install-skill.py; see README.

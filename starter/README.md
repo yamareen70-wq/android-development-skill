@@ -1,0 +1,2 @@
+# Android starter
+JDK 17, Android SDK 36, Gradle 8.13 required. Open this directory in Android Studio or run `gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`. Generate a wrapper using `gradle wrapper --gradle-version 8.13` if desired; wrapper binaries are not committed. Sample calculator, history, theme settings and interactive sine graph. The graph is a sine demonstration, not an arbitrary-expression plotter. Scientific transcendental functions are approximate. Verify dependency resolution and CI before production use.
